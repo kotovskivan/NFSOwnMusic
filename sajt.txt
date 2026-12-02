@@ -35,6 +35,8 @@ heat_site = https://kotovskivan.github.io/HeatSoundtrack/
 heat_download = https://github.com/kotovskivan/HeatSoundtrack/releases/latest/download/HeatSoundtrack.zip
 heat_code = https://github.com/kotovskivan/HeatSoundtrack
 heat_nexus = https://www.nexusmods.com/needforspeedheat/mods/821
+heat_nfsmods = https://nfsmods.xyz/mod/8202
+heat_nfsaddons = https://www.nfsaddons.com/downloads/heat/tools/11683/heat-soundtrack-add-your-own-music.html
 
 # 21.11 (Ваня: «для RE и 2010 будет одна страница»): одна программа на Hot Pursuit 2010 + Remastered — «Скоро».
 #   При выпуске: igry.txt обе строки soon -> ready, тут hp_version / hp_download / hp_code (+ nexus и т.д.)
