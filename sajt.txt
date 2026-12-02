@@ -13,6 +13,7 @@ unbound_name = Unbound Soundtrack
 unbound_version = 1.0.6
 unbound_site = https://kotovskivan.github.io/UnboundSoundtrack/
 unbound_download = https://github.com/kotovskivan/UnboundSoundtrack/releases/latest/download/UnboundSoundtrack.zip
+unbound_steamos = https://github.com/kotovskivan/UnboundSoundtrack/releases/download/v1.0.6/UnboundSoundtrack-1.0.6-SteamOS.zip
 unbound_code = https://github.com/kotovskivan/UnboundSoundtrack
 unbound_nfsmods = https://nfsmods.xyz/mod/8161
 unbound_nexus = https://www.nexusmods.com/needforspeedunbound/mods/671
@@ -38,6 +39,14 @@ heat_code = https://github.com/kotovskivan/HeatSoundtrack
 heat_nexus = https://www.nexusmods.com/needforspeedheat/mods/821
 heat_nfsmods = https://nfsmods.xyz/mod/8202
 heat_nfsaddons = https://www.nfsaddons.com/downloads/heat/tools/11683/heat-soundtrack-add-your-own-music.html
+# 02.12: Steam-гайды Heat 1.0.1 (7 языков, ID из relizy/1.0.1/steam/zalit-steam-1.0.1.mjs, заголовки сверены); нет своего — EN
+heat_guide = https://steamcommunity.com/sharedfiles/filedetails/?id=3843273992
+heat_guide_uk = https://steamcommunity.com/sharedfiles/filedetails/?id=3843287093
+heat_guide_ru = https://steamcommunity.com/sharedfiles/filedetails/?id=3843289747
+heat_guide_es = https://steamcommunity.com/sharedfiles/filedetails/?id=3843292566
+heat_guide_pt = https://steamcommunity.com/sharedfiles/filedetails/?id=3843295344
+heat_guide_pl = https://steamcommunity.com/sharedfiles/filedetails/?id=3843298887
+heat_guide_zh = https://steamcommunity.com/sharedfiles/filedetails/?id=3843303006
 
 # 21.11 (Ваня: «для RE и 2010 будет одна страница»): одна программа на Hot Pursuit 2010 + Remastered — «Скоро».
 #   При выпуске: igry.txt обе строки soon -> ready, тут hp_version / hp_download / hp_code (+ nexus и т.д.)
@@ -45,6 +54,7 @@ hp_name = Hot Pursuit Soundtrack
 hp_site = https://kotovskivan.github.io/HotPursuitSoundtrack/
 hp_version = 1.0
 hp_download = https://github.com/kotovskivan/HotPursuitSoundtrack/releases/latest/download/HotPursuitSoundtrack.zip
+hp_steamos = https://github.com/kotovskivan/HotPursuitSoundtrack/releases/download/v1.0/HotPursuitSoundtrack-1.0-SteamOS.zip
 hp_code = https://github.com/kotovskivan/HotPursuitSoundtrack
 
 # --- языки: первый — главный (корень сайта), остальные — /en/ /de/ ... ; x-default — для всех прочих стран ---
