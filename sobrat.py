@@ -14,14 +14,18 @@
   py sobrat.py --opublikovat собрать и отправить на GitHub: исходник -> main, gotovo/ -> gh-pages
 """
 import datetime
+import hashlib
 import html
 import json
-import random
 import re
 import shutil
 import subprocess
 import sys
 from pathlib import Path
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent / "podval"))
+from podval import podval   # noqa: E402 — общий подвал (его же берут сайты программ)
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "gotovo"
@@ -31,6 +35,19 @@ LABEL = {"uk": "UA"}                      # подпись кнопки язык
 HTML_LANG = {"zh": "zh-Hans"}             # lang="" в html; в адресе и hreflang — код как есть
 CJK = {"zh", "ja", "ko"}                  # без курсива
 STATUS = ("ready", "soon", "wait")
+# Постер программы: cls — класс стиля в a.css, w/h — размер static/art/<ключ>.jpg, big — крупное слово фоном,
+# logo — лого («@» = путь к корню сайта), before / after — украшения постера. Программа без записи — простой постер без арта.
+# Кадрирование полосы первого экрана — a.css (.s-<cls>{--op:…}).
+ART = {
+    "unbound": {"cls": "ub", "w": 1920, "h": 1161, "big": "Unbound",
+                "logo": '<img src="@art/logo-unbound.webp" alt="Unbound Soundtrack" width="1200" height="477">'},
+    "hp": {"cls": "hp", "w": 1672, "h": 941, "big": "Pursuit",
+           "before": '<div class="lightbar" aria-hidden="true"><i></i><b></b><i></i></div>\n',
+           "logo": '<span class="lg-hp" translate="no"><img src="@art/logo-hp.svg" alt="Hot Pursuit" width="1173" height="114"><span class="plate">Soundtrack</span></span>'},
+    "heat": {"cls": "ht", "w": 1920, "h": 1080, "big": "Heat",
+             "after": '<div class="slabs" aria-hidden="true"><i></i><i></i><i></i></div>\n',
+             "logo": '<span class="lg-ht" translate="no"><b>Heat</b><i>Soundtrack</i></span>'},
+}
 
 warnings = []
 
@@ -114,7 +131,7 @@ def main():
 
     template = (ROOT / "shablon.html").read_text(encoding="utf-8")
     need = sorted(set(re.findall(r"\{\{([\w .-]+?)(?:\|attr)?\}\}", template)) |
-                  {"seo_title", "seo_desc", "og_locale", "lang_name", "suggest",
+                  {"seo_title", "seo_desc", "og_locale", "lang_name", "suggest", "foot", "ai_note", "series_h",
                    "st_ready", "st_soon", "st_wait", "b_site", "b_download", "b_code"})
 
     def path_of(L):
@@ -154,7 +171,10 @@ def main():
             continue
         shutil.rmtree(p) if p.is_dir() else p.unlink()
     shutil.copytree(ROOT / "static", OUT, dirs_exist_ok=True)
+    shutil.copy(ROOT / "podval" / "podval.css", OUT / "podval.css")
+    podval_ver = hashlib.md5((ROOT / "podval" / "podval.css").read_bytes()).hexdigest()[:8]
     today = datetime.date.today().isoformat()
+    css_ver = hashlib.md5((ROOT / "static" / "a.css").read_bytes()).hexdigest()[:8]   # новый стиль не застрянет в кеше
 
     for L in langs:
         T = {k: get_text(L, k) for k in need if not k.startswith(("!", "@"))}
@@ -165,69 +185,92 @@ def main():
         def href_to(X):
             return (rel + path_of(X)) or "./"
 
-        # --- 15.11 дизайн: программы (ready/soon) — большие карточки с фото игры и лого программы;
-        #     вся серия — треклист (строки). Фото карточки: static/img/<ключ>.jpg (1200×600), нет файла — карточка без фото.
-        #     Лого = имя программы: последнее слово («Soundtrack») — подпись в стиле игры (.p-<ключ> в shablon.html).
-        feat, rows = [], []
-        # 21.11: одна программа на несколько игр (hp = Hot Pursuit 2010 + Remastered) — одна карточка, в ней все игры;
-        #        карточки — в порядке igry.txt (по годам: Unbound, Hot Pursuit, Heat — Ваня 21.11 «местами Hot Pursuit и Heat поменять»)
-        done = set()
+        # --- 02.12 дизайн «Гоночный постер» (вариант A): первый экран — косые полосы с машинами, дальше каждая программа
+        #     (ready/soon) — постер на всю ширину в стиле своей игры (ART), вся серия — табло. Арт: static/art/<ключ>.jpg + <ключ>-960.jpg.
+        strips, nav, posters, rows = [], [], [], []
+        # 21.11: одна программа на несколько игр (hp = Hot Pursuit 2010 + Remastered) — один постер, в нем все игры;
+        #        постеры — в порядке igry.txt (по годам: Unbound, Hot Pursuit, Heat — Ваня 21.11), сначала вышедшие
+        progs = []
+        for g in games:
+            if g["prog"] and g["prog"] not in [x["prog"] for x in progs]:
+                progs.append(g)
+        progs.sort(key=lambda x: x["st"] != "ready")
+
+        for n, g in enumerate(progs):
+            k, st = g["prog"], g["st"]
+            a = ART.get(k, {})
+            cls = a.get("cls", k)
+            mine = sorted((x for x in games if x["prog"] == k), key=lambda x: x["year"])
+            ver = cfg.get(f"{k}_version", "")
+            pname = cfg[k + "_name"]
+            word, _, sig = pname.rpartition(" ")
+            word, sig = (word, sig) if word else (sig, "")
+            num = f"{n + 1:02d}"
+            art = a and (ROOT / "static" / "art" / f"{k}.jpg").exists()
+            sub = " · ".join(x for x in (sig, f"v{ver}" if ver else "", " / ".join(x["year"] for x in mine)) if x)
+            simg = ""
+            if art:
+                src = (f'src="{rel}art/{k}-960.jpg" srcset="{rel}art/{k}-960.jpg 960w, {rel}art/{k}.jpg {a["w"]}w" '
+                       f'sizes="(max-width:760px) 100vw, 50vw" alt="" width="{a["w"]}" height="{a["h"]}"')
+                simg = f'<img class="duo" {src}><img class="col" {src}>'
+            strips.append(f'<a class="strip s-{cls}" href="#{k}" style="--i:{n}">{simg}<span class="s-lbl"><span class="s-pos">{num}</span>'
+                          f'<span class="s-nm" translate="no">{esc(word)}</span><span class="s-sub" translate="no">{esc(sub)}</span></span></a>')
+            nav.append(f'<a href="#{k}" translate="no">{esc(word)}</a>')
+
+            def link(u, label, c=None, tr=False):
+                cl = f' class="btn {c}"' if c else ""
+                no = "" if tr else ' translate="no"'
+                return f'<a{cl} href="{esc(u)}" target="_blank" rel="noopener"{no}>{label}</a>'
+            cta = []
+            if cfg.get(f"{k}_site"):
+                cta.append(link(cfg[f"{k}_site"].rstrip("/") + "/" + path_of(L), T["b_site"], "b1", True))
+            if cfg.get(f"{k}_download"):
+                cta.append(link(cfg[f"{k}_download"], T["b_download"], "b2", True))
+            if cfg.get(f"{k}_steamos"):   # 02.12: zip для Steam Deck / SteamOS (второй файл релиза), подпись — имя устройства, не переводится
+                cta.append(link(cfg[f"{k}_steamos"], "Steam Deck", "b3"))
+            if cfg.get(f"{k}_code"):
+                cta.append(link(cfg[f"{k}_code"], T["b_code"], "b3", True))
+            more = []
+            for key, label in (("nfsmods", "NFSMods"), ("nexus", "Nexus Mods"), ("nfsaddons", "NFSAddons")):   # подписи — имена сайтов
+                if cfg.get(f"{k}_{key}"):
+                    more.append(link(cfg[f"{k}_{key}"], label))
+            if cfg.get(f"{k}_guide"):     # 18.11: Steam-гайд на языке страницы (<k>_guide_<яз>), нет своего — общий (EN)
+                more.append(link(cfg.get(f"{k}_guide_{L}", cfg[f"{k}_guide"]), "Steam"))
+            for part in cfg.get(f"{k}_guides", "").split(";"):   # 02.12: гайд на каждую игру постера (HP) — «Игра | ссылка ; …»
+                gn, _, u = part.partition("|")
+                if u.strip():
+                    more.append(link(u.strip(), f"Steam · {esc(gn.strip())}"))
+
+            game_lines = "".join(f'<span><b>{x["year"]}</b> · {esc(x["name"])}</span>' for x in mine)
+            pimg = ""
+            if art:
+                pimg = (f'<div class="p-art"><img src="{rel}art/{k}.jpg" srcset="{rel}art/{k}-960.jpg 960w, {rel}art/{k}.jpg {a["w"]}w" '
+                        f'sizes="(max-width:900px) 100vw, 74vw" alt="{esc(mine[-1]["name"])}" width="{a["w"]}" height="{a["h"]}" loading="lazy"></div>')
+            logo = a.get("logo", "").replace("@", rel) or f'<span class="lg-any" translate="no">{esc(word)} <i>{esc(sig)}</i></span>'
+            posters.append(
+                f'<section class="poster p-{cls}{" flip" if n % 2 else ""}" id="{k}" aria-labelledby="{k}-h">\n'
+                + a.get("before", "") + pimg + a.get("after", "")
+                + f'<p class="p-word" aria-hidden="true" translate="no">{esc(a.get("big", word))}</p>\n'
+                + f'<div class="p-in"><div class="p-box rv">\n<p class="p-top"><span class="p-num">{num}</span><span class="p-game">{game_lines}</span></p>\n'
+                + f'<h2 class="p-logo" id="{k}-h">{logo}</h2>\n'
+                + f'<p class="p-meta"><span class="st">{T["st_" + st]}</span>' + (f'<span class="vr">v{esc(ver)}</span>' if ver else "") + "</p>\n"
+                + (f'<div class="p-cta">{"".join(cta)}</div>\n' if cta else "")
+                + (f'<ul class="p-more">{"".join(f"<li>{x}</li>" for x in more)}</ul>\n' if more else "")
+                + "</div></div>\n</section>")
+
         for g in games:
             small, big = split_name(g["name"])
             st, k = g["st"], g["prog"]
-            if k and k not in done:
-                done.add(k)
-                mine = sorted((x for x in games if x["prog"] == k), key=lambda x: x["year"])
-                ver = cfg.get(f"{k}_version", "")
-                btns = []
-                if cfg.get(f"{k}_site"):
-                    btns.append((cfg[f"{k}_site"].rstrip("/") + "/" + path_of(L), T["b_site"], "main"))
-                if cfg.get(f"{k}_download"):
-                    btns.append((cfg[f"{k}_download"], T["b_download"], ""))
-                if cfg.get(f"{k}_steamos"):   # 02.12: zip для Steam Deck / SteamOS (второй файл релиза), подпись — имя устройства, не переводится
-                    btns.append((cfg[f"{k}_steamos"], "Steam Deck", ""))
-                if cfg.get(f"{k}_code"):
-                    btns.append((cfg[f"{k}_code"], T["b_code"], ""))
-                if cfg.get(f"{k}_nfsmods"):   # 13.11: страница мода на nfsmods.xyz, подпись — имя сайта, не переводится
-                    btns.append((cfg[f"{k}_nfsmods"], "NFSMods", ""))
-                if cfg.get(f"{k}_nexus"):     # 13.11: страница на Nexus Mods, подпись тоже не переводится
-                    btns.append((cfg[f"{k}_nexus"], "Nexus Mods", ""))
-                if cfg.get(f"{k}_nfsaddons"): # 15.11: страница на nfsaddons.com (Ваня: «да»), подпись не переводится
-                    btns.append((cfg[f"{k}_nfsaddons"], "NFSAddons", ""))
-                if cfg.get(f"{k}_guide"):     # 18.11: Steam-гайд на языке страницы (<k>_guide_<яз>), нет своего — общий (EN); подпись — имя сайта
-                    btns.append((cfg.get(f"{k}_guide_{L}", cfg[f"{k}_guide"]), "Steam", ""))
-                for part in cfg.get(f"{k}_guides", "").split(";"):   # 02.12: гайд на каждую игру карточки (HP: Remastered, 2010) — «Игра | ссылка ; …», подпись «Steam · Игра»
-                    n, _, u = part.partition("|")
-                    if u.strip():
-                        btns.append((u.strip(), f"Steam · {esc(n.strip())}", ""))
-                pname = cfg[k + "_name"]
-                word, _, sig = pname.rpartition(" ")
-                logo = (f'<b>{esc(word)}</b> <span class="sig">{esc(sig)}</span>' if word else f"<b>{esc(pname)}</b>")
-                img = ""
-                if (ROOT / "static" / "img" / f"{k}.jpg").exists():
-                    img = f'<img src="{rel}img/{k}.jpg" alt="{esc(g["name"])}" width="1200" height="600">'
-                gm = " / ".join(f'{x["year"]} · {esc(x["name"])}' for x in mine)
-                feat.append((0 if st == "ready" else 1,
-                    f'<article class="fc {st} p-{esc(k)}" id="{esc(k)}">'
-                    f'<div class="fc-img">{img}<h3 class="fc-logo">{logo}</h3></div>'
-                    f'<div class="fc-body"><p class="fc-meta"><span class="b {st}">{T["st_" + st]}</span>'
-                    + (f'<span class="ver">v{esc(ver)}</span>' if ver else "")
-                    + f'<span class="gm">{gm}</span></p>'
-                    + '<p class="btns">' + "".join(
-                        f'<a class="btn {c}" href="{esc(u)}" target="_blank" rel="noopener">{lbl}</a>' for u, lbl, c in btns)
-                    + "</p></div></article>"))
             if st == "wait":
                 stat = (f'<span class="q" title="{esc(plain(T["st_wait"]))} — {esc(plain(T["l_wait"]))}">'
                         f'<i aria-hidden="true">?</i><span class="vh">{T["st_wait"]}</span></span>')
             else:
-                stat = f'<span class="b {st}">{T["st_" + st]}</span>'
+                stat = f'<span class="chip {st}">{T["st_" + st]}</span>'
             inner = (f'<span class="y">{g["year"]}</span><span class="n">'
                      + (f'<small>{esc(small)}</small>' if small else "") + f'{esc(big)}</span>{stat}')
-            rows.append(f'<li class="t {st}">' + (f'<a class="r" href="#{esc(k)}">{inner}</a>' if k else f'<div class="r">{inner}</div>')
+            cl = f"{st} {ART.get(k, {}).get('cls', k)}".strip()
+            rows.append(f'<li class="{cl}">' + (f'<a class="r" href="#{esc(k)}">{inner}</a>' if k else f'<div class="r">{inner}</div>')
                         + "</li>")
-        rnd = random.Random(7)   # эквалайзер первого экрана: одинаковый на всех языках и при каждой сборке
-        eq = "".join(f'<i style="--h:{rnd.uniform(.28, 1):.2f};--d:{rnd.uniform(.55, 1.4):.2f}s;--l:-{rnd.uniform(0, 1.4):.2f}s"></i>'
-                     for _ in range(34))
 
         # --- SEO в <head> ---
         head = [
@@ -298,14 +341,16 @@ def main():
             + (' aria-current="page"' if X == L else "")
             + f'><b>{LABEL.get(X, X.upper())}</b>{esc(plain(get_text(X, "lang_name")))}</a>'
             for X in langs)
-        cur_label = f'{LABEL.get(L, L.upper())} · {esc(plain(T["lang_name"]))}'
+        cur_label = f'<span class="lc"><b>{LABEL.get(L, L.upper())}</b><span> · {esc(plain(T["lang_name"]))}</span></span>'
         pages = {X: {"t": plain(get_text(X, "suggest")), "href": href_to(X)} for X in langs}
         n_ready = sum(1 for g in games if g["st"] == "ready")
 
         special = {
             "lang": HTML_LANG.get(L, L), "code": L, "cls": "cjk" if L in CJK else "", "rel": rel, "home": href_to(L),
             "head": "\n".join(head), "langs": langs_nav, "cur_label": cur_label,
-            "featured": "\n".join(h for _, h in feat), "games": "\n".join(rows), "eq": eq,
+            "strips": "\n".join(strips), "nav": "".join(nav), "posters": "\n\n".join(posters), "games": "\n".join(rows),
+            "css": f"{rel}a.css?v={css_ver}", "podval_css": f"{rel}podval.css?v={podval_ver}",
+            "podval": podval(L, cfg, series_href="#games", series_label=plain(T["series_h"]), note=T["foot"], ai_note=T["ai_note"]),
             "count": f"{n_ready} / {len(games)}",
             "pages_json": json.dumps(pages, ensure_ascii=False).replace("</", "<\\/"),
         }

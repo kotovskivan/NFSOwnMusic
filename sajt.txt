@@ -5,6 +5,15 @@
 base_url = https://kotovskivan.github.io/NFSOwnMusic/
 github = https://github.com/kotovskivan/NFSOwnMusic
 kitivski = https://steamcommunity.com/id/kitivski/
+# --- 02.12 общий подвал (podval/): каналы и прочее; <ключ>_drive — папка программы на Google Диске ---
+youtube = https://www.youtube.com/@kitivski
+twitch = https://www.twitch.tv/ivan_kotovski
+github_user = https://github.com/kotovskivan
+bug = https://forms.gle/StNa4GFZRHckFVpi8
+claude = https://claude.ai
+unbound_drive = https://drive.google.com/drive/folders/1xj2YBqJ-sqB53Azt__dZNrsfP8iMbS_a?usp=sharing
+heat_drive = https://drive.google.com/drive/folders/1sasgAa-bdl1MwqELdWtK0XwmWAlZoQRO?usp=sharing
+hp_drive = https://drive.google.com/drive/folders/1s1v5vTKoa0yYAqg7Wx2BgcLDJpnSq7_H?usp=drive_link
 
 # --- программы. Ключ программы (unbound, heat) пишется в igry.txt 4-м полем.
 #     <ключ>_site — сайт программы: у него те же языки, что тут, поэтому ссылка ведет сразу на страницу того же языка.
