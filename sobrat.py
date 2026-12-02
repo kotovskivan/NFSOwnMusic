@@ -196,6 +196,10 @@ def main():
                     btns.append((cfg[f"{k}_nfsaddons"], "NFSAddons", ""))
                 if cfg.get(f"{k}_guide"):     # 18.11: Steam-гайд на языке страницы (<k>_guide_<яз>), нет своего — общий (EN); подпись — имя сайта
                     btns.append((cfg.get(f"{k}_guide_{L}", cfg[f"{k}_guide"]), "Steam", ""))
+                for part in cfg.get(f"{k}_guides", "").split(";"):   # 02.12: гайд на каждую игру карточки (HP: Remastered, 2010) — «Игра | ссылка ; …», подпись «Steam · Игра»
+                    n, _, u = part.partition("|")
+                    if u.strip():
+                        btns.append((u.strip(), f"Steam · {esc(n.strip())}", ""))
                 pname = cfg[k + "_name"]
                 word, _, sig = pname.rpartition(" ")
                 logo = (f'<b>{esc(word)}</b> <span class="sig">{esc(sig)}</span>' if word else f"<b>{esc(pname)}</b>")
