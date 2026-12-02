@@ -8,7 +8,7 @@
 # Годы 1994-1999 — по памяти Claude (не сверено), остальные — knowledge/nfs-seriya-muzyka.md.
 
 2022 | Need for Speed Unbound | ready | unbound
-2020 | Need for Speed: Hot Pursuit Remastered | soon | hp
+2020 | Need for Speed: Hot Pursuit Remastered | ready | hp
 2019 | Need for Speed Heat | ready | heat
 2017 | Need for Speed Payback | wait
 2015 | Need for Speed | wait
@@ -17,7 +17,7 @@
 2011 | Need for Speed: The Run | wait
 2011 | Shift 2: Unleashed | wait
 2010 | Need for Speed: World | wait
-2010 | Need for Speed: Hot Pursuit | soon | hp
+2010 | Need for Speed: Hot Pursuit | ready | hp
 2009 | Need for Speed: Shift | wait
 2008 | Need for Speed: Undercover | wait
 2007 | Need for Speed: ProStreet | wait
