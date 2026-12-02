@@ -184,6 +184,8 @@ def main():
                     btns.append((cfg[f"{k}_site"].rstrip("/") + "/" + path_of(L), T["b_site"], "main"))
                 if cfg.get(f"{k}_download"):
                     btns.append((cfg[f"{k}_download"], T["b_download"], ""))
+                if cfg.get(f"{k}_steamos"):   # 02.12: zip для Steam Deck / SteamOS (второй файл релиза), подпись — имя устройства, не переводится
+                    btns.append((cfg[f"{k}_steamos"], "Steam Deck", ""))
                 if cfg.get(f"{k}_code"):
                     btns.append((cfg[f"{k}_code"], T["b_code"], ""))
                 if cfg.get(f"{k}_nfsmods"):   # 13.11: страница мода на nfsmods.xyz, подпись — имя сайта, не переводится

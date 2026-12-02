@@ -33,6 +33,7 @@ heat_name = Heat Soundtrack
 heat_version = 1.0.1
 heat_site = https://kotovskivan.github.io/HeatSoundtrack/
 heat_download = https://github.com/kotovskivan/HeatSoundtrack/releases/latest/download/HeatSoundtrack.zip
+heat_steamos = https://github.com/kotovskivan/HeatSoundtrack/releases/download/v1.0.1/HeatSoundtrack-1.0.1-SteamOS.zip
 heat_code = https://github.com/kotovskivan/HeatSoundtrack
 heat_nexus = https://www.nexusmods.com/needforspeedheat/mods/821
 heat_nfsmods = https://nfsmods.xyz/mod/8202
