@@ -48,12 +48,16 @@ def _a(url, label, name=False, ext=True):
     return f'<li><a href="{_e(url)}"{tail}{no}>{_e(label)}</a></li>'
 
 
-def _col(title, items, cls="", name=False):
+def _col(title, items, cls="", name=False, st=False):
     items = "".join(items)
     if not items:
         return ""
     no = ' translate="no"' if name else ""
-    return f'<div class="nomf-col {cls}"><h3{no}>{_e(title)}</h3><ul>{items}</ul></div>'
+    head = _e(title)
+    if st and " " in title:   # 03.12: «Soundtrack» второй строкой у всех программ (Ваня: Heat был в одну строку)
+        a, b = title.rsplit(" ", 1)
+        head = f'{_e(a)} <span class="nomf-st">{_e(b)}</span>'
+    return f'<div class="nomf-col {cls}"><h3{no}>{head}</h3><ul>{items}</ul></div>'
 
 
 def podval(L, cfg, *, series_href, series_label, note, ai_note):
@@ -82,7 +86,7 @@ def podval(L, cfg, *, series_href, series_label, note, ai_note):
             game, _, url = part.partition("|")
             if url.strip():
                 items.append(_a(url.strip(), f'{t["guide"]} · {game.strip()}'))
-        cols.append(_col(cfg[f"{k}_name"], items, f"nomf-{k}", True))
+        cols.append(_col(cfg[f"{k}_name"], items, f"nomf-{k}", True, st=True))
 
     cols.append(_col(t["follow"], [
         _a(cfg.get("youtube", ""), "YouTube", True),
