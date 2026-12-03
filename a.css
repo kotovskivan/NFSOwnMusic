@@ -569,22 +569,39 @@ img{display:block;max-width:100%}
 .poster.p-hp .p-word,.poster.p-hp .p-word{background-image:repeating-linear-gradient(-74deg,rgba(255,40,70,.78) 0 3px,rgba(200,16,46,.4) 3px 7px);
   -webkit-text-stroke:1.5px rgba(255,70,95,.9)}
 
-/* 04.12 (Ваня: «СДЕЛАТЬ УЖЕ КАРТОЧКУ» — на широком экране колонка блока крошечная, машина на весь блок):
+/* 04.12 (размеры от ширины блока, cqw; карточек-кнопок больше нет — Ваня вернул 2 кнопки + ссылки) (было: «СДЕЛАТЬ УЖЕ КАРТОЧКУ» — на широком экране колонка блока крошечная, машина на весь блок):
    левая колонка растет вместе с экраном, карточки — как сетка сайта HP (название крупно по центру, подпись под ним, ~95 px высоты);
    машина на очень широких экранах не больше 1500 px */
 @media (min-width:901px){
   .poster{--carw:min(43cqw,1500px)}
-  .p-box,.flip .p-box{max-width:clamp(560px,36vw,1000px)}
-  .p-num{font-size:clamp(64px,4.6vw,130px)}
-  .p-game{font-size:clamp(12px,.7vw,17px)}
-  .p-ub .p-logo img{width:min(clamp(420px,26vw,760px),100%)}
-  .lg-hp{width:min(clamp(450px,27vw,780px),100%)}
-  .lg-ht{font-size:clamp(88px,6.8vw,190px)}
-  .st,.vr{font-size:clamp(15px,.85vw,22px);padding:.47em .8em .4em}
-  .vr{font-size:clamp(13px,.75vw,19px)}
-  .p-cards{max-width:clamp(520px,32vw,900px);gap:clamp(12px,.75vw,18px) clamp(14px,.85vw,20px);margin-top:clamp(24px,2vw,44px)}
-  .cd{min-height:clamp(78px,4.9vw,118px);padding:clamp(13px,.8vw,20px) clamp(18px,1.3vw,30px);align-items:center;text-align:center;gap:clamp(4px,.3vw,8px)}
-  .cd b{font-size:clamp(17px,1vw,26px);letter-spacing:.06em}
-  .cd.main b{font-size:clamp(18px,1.1vw,28px)}
-  .cd small{font-size:clamp(12px,.68vw,17px);font-family:var(--body);letter-spacing:0}
+  .p-box,.flip .p-box{max-width:clamp(560px,36cqw,1000px)}
+  .p-num{font-size:clamp(64px,4.6cqw,130px)}
+  .p-game{font-size:clamp(12px,.7cqw,17px)}
+  .p-ub .p-logo img{width:min(clamp(420px,26cqw,760px),100%)}
+  .lg-hp{width:min(clamp(450px,27cqw,780px),100%)}
+  .lg-ht{font-size:clamp(88px,6.8cqw,190px)}
+  .st,.vr{font-size:clamp(15px,.85cqw,22px);padding:.47em .8em .4em}
+  .vr{font-size:clamp(13px,.75cqw,19px)}
+  .p-cards{max-width:clamp(520px,32cqw,900px);gap:clamp(12px,.75cqw,18px) clamp(14px,.85cqw,20px);margin-top:clamp(24px,2cqw,44px)}
+  .cd{min-height:clamp(78px,4.9cqw,118px);padding:clamp(13px,.8cqw,20px) clamp(18px,1.3cqw,30px);align-items:center;text-align:center;gap:clamp(4px,.3cqw,8px)}
+  .cd b{font-size:clamp(17px,1cqw,26px);letter-spacing:.06em}
+  .cd.main b{font-size:clamp(18px,1.1cqw,28px)}
+  .cd small{font-size:clamp(12px,.68cqw,17px);font-family:var(--body);letter-spacing:0}
 }
+
+/* 04.12 (Ваня: «СОКРАТИТЬ РАЗМЕР КАРТОЧКИ») — блок программы карточкой: не на весь широкий экран, ширина до 1560 px, ниже по высоте,
+   поля по бокам, отступ между блоками, тонкая рамка. Внутренний край текста — от ширины блока, а не экрана */
+@media (min-width:901px){
+  .poster{width:min(calc(100% - 2 * var(--gut)),1560px);margin:clamp(20px,2.4vw,40px) auto;border:1px solid rgba(243,243,239,.1);border-radius:6px;
+    --edge:clamp(32px,5cqw,84px);--carw:43cqw;
+    min-height:max(clamp(600px,74vh,780px),calc(2 * (10.5 * min(1vw,15.6px) + min(9.6 * min(1vw,15.6px),250px) + 40px)))}
+  .poster.p-hp{min-height:max(clamp(600px,74vh,780px),calc(2 * (10.5 * min(1vw,15.6px) + min(9.6 * min(1vw,15.6px),250px) + 40px + clamp(40px,6.5vh,72px))))}
+  .poster .p-cta .btn{min-height:clamp(52px,3.6cqw,60px);font-size:clamp(15px,1.05cqw,17px);padding:0 clamp(22px,2cqw,32px)}
+  .poster .p-more a{font-size:clamp(12px,.85cqw,14px)}
+}
+/* 04.12 (Ваня: «сделал не так как было… если хотел обвести то сильно жирно») — HOT PURSUIT снова косыми красными штрихами, как первый вариант,
+   только штрихи гуще, чтобы читалось; контур тонкий и тусклый, без свечения и заливки; слово отодвинуто от края блока, чтобы не резалось */
+.poster.p-hp .p-word{background-image:repeating-linear-gradient(-74deg,rgba(255,34,66,.72) 0 3px,transparent 3px 7px);
+  -webkit-text-stroke:.6px rgba(255,60,90,.35)}
+@media (min-width:901px){.poster.p-hp .p-word{left:calc(var(--gap) + .12em)}}
+@media (max-width:900px){.poster.p-hp .p-word{background-image:repeating-linear-gradient(-74deg,rgba(255,34,66,.78) 0 3px,transparent 3px 6px)}}
