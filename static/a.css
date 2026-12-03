@@ -86,7 +86,7 @@ img{display:block;max-width:100%}
 .strip:hover .col,.strip:focus-visible .col{opacity:1}
 .strip:hover img,.strip:focus-visible img{transform:scale(1.035)}
 .s-ub{--op:50% 64%}.s-ub .duo{filter:url(#duo-ub)}
-.s-hp{--op:36% 58%}.s-hp .duo{filter:url(#duo-hp)}
+.s-hp{--op:50% 55%}.s-hp .duo{filter:url(#duo-hp)}
 .s-ht{--op:52% 62%}.s-ht .duo{filter:url(#duo-ht)}
 /* затемнение под текстом первого экрана — у каждой полосы свое, швы его прячут */
 .strip::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
@@ -290,7 +290,7 @@ img{display:block;max-width:100%}
   .poster{flex-direction:column;align-items:stretch;justify-content:flex-start;min-height:0;padding:60px 0 28px}
   .p-art,.flip .p-art{position:relative;z-index:0;top:auto;bottom:auto;left:auto;right:auto;width:100%;height:auto;aspect-ratio:16/9;
     -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 86%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 86%,transparent 100%)}
-  .p-ub .p-art{aspect-ratio:1920/1161}.p-hp .p-art{aspect-ratio:1672/941}
+  .p-ub .p-art{aspect-ratio:1920/1161}.p-hp .p-art{aspect-ratio:1920/1080}
   .p-art img{object-position:50% 50%}
   .p-in{margin-top:4px}
   .p-box,.flip .p-box{max-width:620px;margin-left:0}
@@ -416,7 +416,7 @@ img{display:block;max-width:100%}
   .strip:last-child{--vr:0px}
   .strip:nth-child(2){--b:calc((100% + var(--cut) * 1.5 - var(--gap) * 2) / 3 + var(--cut) / 2)}
   .s-ub{--ar:1.6537;--cx:.485;--cb:.71;--ch:.415}
-  .s-hp{--ar:1.7768;--cx:.44;--cb:.695;--ch:.45}
+  .s-hp{--ar:1.7778;--cx:.50;--cb:.745;--ch:.477}   /* 04.12 новый кадр HP: гараж, машина по центру */
   .s-ht{--ar:1.7778;--cx:.478;--cb:.79;--ch:.43}
   .strip img{inset:auto;max-width:none;object-fit:fill;
     height:calc(var(--car) / var(--ch));width:calc(var(--car) / var(--ch) * var(--ar));

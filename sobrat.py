@@ -43,7 +43,8 @@ ART = {
     "unbound": {"cls": "ub", "w": 1920, "h": 1161, "big": "Unbound", "car": (0.128, 0.300, 0.846, 0.718),
                 "before": '<div class="ubline" aria-hidden="true"><i></i><b></b></div>\n',   # 03.12 Ваня: анимации «в айдентике каждой игры»
                 "logo": '<img src="@art/logo-unbound.webp" alt="Unbound Soundtrack" width="1200" height="477">'},
-    "hp": {"cls": "hp", "w": 1672, "h": 941, "big": "Hot Pursuit", "car": (0.079, 0.245, 0.804, 0.716),
+    "hp": {"cls": "hp", "w": 1920, "h": 1080, "big": "Hot Pursuit", "car": (0.169, 0.264, 0.831, 0.750),   # 04.12: новый кадр (гараж, машина по центру)
+          
            "before": '<div class="lightbar" aria-hidden="true"><i></i><b></b><i></i></div>\n',
            "logo": '<span class="lg-hp" translate="no"><img src="@art/logo-hp.svg" alt="Hot Pursuit" width="1173" height="114"><span class="plate">Soundtrack</span></span>'},
     "heat": {"cls": "ht", "w": 1920, "h": 1080, "big": "Heat", "car": (0.165, 0.350, 0.803, 0.815),   # 03.12: плашки .slabs справа убраны (Ваня зачеркнул)
