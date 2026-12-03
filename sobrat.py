@@ -227,30 +227,27 @@ def main():
                 cl = f' class="btn {c}"' if c else ""
                 no = "" if tr else ' translate="no"'
                 return f'<a{cl} href="{esc(u)}" target="_blank" rel="noopener"{no}>{label}</a>'
-            # 03.12 (Ваня: «И УЖЕ КАРТОЧКИ») — все ссылки блока одной сеткой карточек, как на сайтах программ (.cta-grid):
-            # название + мелкая подпись, «Завантажити» — цветом программы; подписи — адреса / форматы, не переводятся
-            def card(u, title, sub, c="", tr=False):
-                no = "" if tr else ' translate="no"'
-                return (f'<a class="cd{" " + c if c else ""}" href="{esc(u)}" target="_blank" rel="noopener"><b{no}>{title}</b>'
-                        f'<small translate="no">{esc(sub)}</small></a>')
-            cards = []
-            if cfg.get(f"{k}_download"):
-                cards.append(card(cfg[f"{k}_download"], T["b_download"], " · ".join(x for x in (f"v{ver}" if ver else "", "zip · Windows") if x), "main", True))
+            # 04.12 (Ваня: «2 кнопки было скачать и сайт и остальное мелкими ссылками») — крупные кнопки только «Завантажити» и «Сайт»,
+            # все остальное — мелкими ссылками строкой (как до 03.12); сетку карточек убрал
+            cta = []
             if cfg.get(f"{k}_site"):
-                cards.append(card(cfg[f"{k}_site"].rstrip("/") + "/" + path_of(L), T["b_site"], "kotovskivan.github.io", "", True))
+                cta.append(link(cfg[f"{k}_site"].rstrip("/") + "/" + path_of(L), T["b_site"], "b1", True))
+            if cfg.get(f"{k}_download"):
+                cta.append(link(cfg[f"{k}_download"], T["b_download"], "b2", True))
+            more = []
             if cfg.get(f"{k}_steamos"):   # 02.12: zip для Steam Deck / SteamOS (второй файл релиза)
-                cards.append(card(cfg[f"{k}_steamos"], "Steam Deck", "zip · SteamOS"))
+                more.append(link(cfg[f"{k}_steamos"], "Steam Deck"))
             if cfg.get(f"{k}_code"):
-                cards.append(card(cfg[f"{k}_code"], T["b_code"], "GitHub · GPL v3", "", True))
-            for key, label, host in (("nfsmods", "NFSMods", "nfsmods.xyz"), ("nexus", "Nexus Mods", "nexusmods.com"), ("nfsaddons", "NFSAddons", "nfsaddons.com")):
+                more.append(link(cfg[f"{k}_code"], T["b_code"], None, True))
+            for key, label in (("nfsmods", "NFSMods"), ("nexus", "Nexus Mods"), ("nfsaddons", "NFSAddons")):   # подписи — имена сайтов
                 if cfg.get(f"{k}_{key}"):
-                    cards.append(card(cfg[f"{k}_{key}"], label, host))
+                    more.append(link(cfg[f"{k}_{key}"], label))
             if cfg.get(f"{k}_guide"):     # 18.11: Steam-гайд на языке страницы (<k>_guide_<яз>), нет своего — общий (EN)
-                cards.append(card(cfg.get(f"{k}_guide_{L}", cfg[f"{k}_guide"]), "Steam", "steamcommunity.com"))
+                more.append(link(cfg.get(f"{k}_guide_{L}", cfg[f"{k}_guide"]), "Steam"))
             for part in cfg.get(f"{k}_guides", "").split(";"):   # 02.12: гайд на каждую игру постера (HP) — «Игра | ссылка ; …»
                 gn, _, u = part.partition("|")
                 if u.strip():
-                    cards.append(card(u.strip(), f"Steam · {esc(gn.strip())}", "steamcommunity.com"))
+                    more.append(link(u.strip(), f"Steam · {esc(gn.strip())}"))
 
             game_lines = "".join(f'<span><b>{x["year"]}</b> · {esc(x["name"])}</span>' for x in mine)
             pimg = ""
@@ -266,7 +263,8 @@ def main():
                 + f'<div class="p-in"><div class="p-box rv">\n<p class="p-top"><span class="p-num">{num}</span><span class="p-game">{game_lines}</span></p>\n'
                 + f'<h2 class="p-logo" id="{k}-h">{logo}</h2>\n'
                 + f'<p class="p-meta"><span class="st">{T["st_" + st]}</span>' + (f'<span class="vr">v{esc(ver)}</span>' if ver else "") + "</p>\n"
-                + (f'<div class="p-cards">{"".join(cards)}</div>\n' if cards else "")
+                + (f'<div class="p-cta">{"".join(cta)}</div>\n' if cta else "")
+                + (f'<ul class="p-more">{"".join(f"<li>{x}</li>" for x in more)}</ul>\n' if more else "")
                 + "</div></div>\n</section>")
 
         for g in games:
