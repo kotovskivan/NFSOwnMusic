@@ -568,3 +568,23 @@ img{display:block;max-width:100%}
 /* 03.12 (Ваня: «не читаемо» про HOT PURSUIT) — буквы сплошные: светлые штрихи на полупрозрачной красной заливке + тонкий контур, стиль HP остается */
 .poster.p-hp .p-word,.poster.p-hp .p-word{background-image:repeating-linear-gradient(-74deg,rgba(255,40,70,.78) 0 3px,rgba(200,16,46,.4) 3px 7px);
   -webkit-text-stroke:1.5px rgba(255,70,95,.9)}
+
+/* 04.12 (Ваня: «СДЕЛАТЬ УЖЕ КАРТОЧКУ» — на широком экране колонка блока крошечная, машина на весь блок):
+   левая колонка растет вместе с экраном, карточки — как сетка сайта HP (название крупно по центру, подпись под ним, ~95 px высоты);
+   машина на очень широких экранах не больше 1500 px */
+@media (min-width:901px){
+  .poster{--carw:min(43cqw,1500px)}
+  .p-box,.flip .p-box{max-width:clamp(560px,36vw,1000px)}
+  .p-num{font-size:clamp(64px,4.6vw,130px)}
+  .p-game{font-size:clamp(12px,.7vw,17px)}
+  .p-ub .p-logo img{width:min(clamp(420px,26vw,760px),100%)}
+  .lg-hp{width:min(clamp(450px,27vw,780px),100%)}
+  .lg-ht{font-size:clamp(88px,6.8vw,190px)}
+  .st,.vr{font-size:clamp(15px,.85vw,22px);padding:.47em .8em .4em}
+  .vr{font-size:clamp(13px,.75vw,19px)}
+  .p-cards{max-width:clamp(520px,32vw,900px);gap:clamp(12px,.75vw,18px) clamp(14px,.85vw,20px);margin-top:clamp(24px,2vw,44px)}
+  .cd{min-height:clamp(78px,4.9vw,118px);padding:clamp(13px,.8vw,20px) clamp(18px,1.3vw,30px);align-items:center;text-align:center;gap:clamp(4px,.3vw,8px)}
+  .cd b{font-size:clamp(17px,1vw,26px);letter-spacing:.06em}
+  .cd.main b{font-size:clamp(18px,1.1vw,28px)}
+  .cd small{font-size:clamp(12px,.68vw,17px);font-family:var(--body);letter-spacing:0}
+}
