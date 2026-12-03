@@ -21,3 +21,8 @@ b_site = 网站
 b_download = 下载
 b_code = 代码
 foot = 粉丝项目，与 Electronic Arts 无关。Need for Speed 是 Electronic Arts Inc. 的商标。本站不提供音乐或游戏文件。
+
+# 03.12: ссылки GitHub в шапке (nfs-own-music/github-shapka, Claude)
+ghCode = 源码
+ghCodeT = GitHub 上的项目源码
+ghMeT = GitHub 上的作者 — kotovskivan

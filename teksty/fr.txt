@@ -21,3 +21,8 @@ b_site = Site
 b_download = Télécharger
 b_code = Code
 foot = Projet de fan, sans lien avec Electronic Arts. Need for Speed est une marque d'Electronic Arts Inc. Aucune musique ni aucun fichier de jeu n'est hébergé ici.
+
+# 03.12: ссылки GitHub в шапке (nfs-own-music/github-shapka, Claude)
+ghCode = Code
+ghCodeT = Code du projet sur GitHub
+ghMeT = Auteur sur GitHub — kotovskivan

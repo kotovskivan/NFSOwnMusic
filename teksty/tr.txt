@@ -21,3 +21,8 @@ b_site = Web sitesi
 b_download = İndir
 b_code = Kod
 foot = Hayran projesi, Electronic Arts ile bağlantısı yoktur. Need for Speed, Electronic Arts Inc.'in ticari markasıdır. Burada müzik ya da oyun dosyası yoktur.
+
+# 03.12: ссылки GitHub в шапке (nfs-own-music/github-shapka, Claude)
+ghCode = Kod
+ghCodeT = Projenin GitHub'daki kodu
+ghMeT = GitHub'da yazar — kotovskivan

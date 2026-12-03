@@ -21,3 +21,8 @@ b_site = 사이트
 b_download = 다운로드
 b_code = 코드
 foot = 팬 프로젝트이며 Electronic Arts와 관련이 없습니다. Need for Speed는 Electronic Arts Inc.의 상표입니다. 이 사이트에는 음악이나 게임 파일이 없습니다.
+
+# 03.12: ссылки GitHub в шапке (nfs-own-music/github-shapka, Claude)
+ghCode = 코드
+ghCodeT = GitHub의 프로젝트 코드
+ghMeT = GitHub의 제작자 — kotovskivan
