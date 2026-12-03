@@ -398,3 +398,30 @@ img{display:block;max-width:100%}
 /* китайский / японский / корейский — без наклона и без латинского шрифта заголовков */
 .cjk .lead,.cjk .sub,.cjk .kicker,.cjk .s-head h2,.cjk .chip{font-style:normal}
 .cjk .s-head h2{font-family:var(--body);font-weight:800;letter-spacing:0}
+
+/* ---------- 03.12 Ваня: «почему машины на 3 обрезанные, а в Heat на фулл?» → «ну так исправь» ----------
+   Одно правило на все три полосы (только ПК; телефон как был):
+   - видимая ширина полос одинаковая (средней добавлена половина среза — у нее срез с двух сторон);
+   - фото заливает свою полосу до краев (без черных полей — Ваня: «уменьшил картинку — хуйня»);
+   - машина у всех одной высоты (--car = 51 % высоты), по центру видимой части полосы, низ колес на 76,5 %;
+     меньше нельзя: тогда Heat (машина низко в кадре) или HP (высоко) перестает закрывать полосу сверху / снизу.
+     Бампер / зад обрезаются краем полосы — одинаково у всех. Пропорции кадров не меняются.
+   Где машина в кадре (доли кадра): --cx центр, --cb низ колес, --ch высота (крыша — колеса). */
+@media (min-width:761px){
+  .strip{container-type:size;--vl:calc(var(--cut) / 2);--vr:calc(var(--cut) / 2);
+    --b:calc((100% + var(--cut) * 1.5 - var(--gap) * 2) / 3);
+    --vis:calc(100cqw - var(--vl) - var(--vr));
+    --car:51cqh}
+  .strip:first-child{--vl:0px}
+  .strip:last-child{--vr:0px}
+  .strip:nth-child(2){--b:calc((100% + var(--cut) * 1.5 - var(--gap) * 2) / 3 + var(--cut) / 2)}
+  .s-ub{--ar:1.6537;--cx:.485;--cb:.71;--ch:.415}
+  .s-hp{--ar:1.7768;--cx:.44;--cb:.695;--ch:.45}
+  .s-ht{--ar:1.7778;--cx:.478;--cb:.79;--ch:.43}
+  .strip img{inset:auto;max-width:none;object-fit:fill;
+    height:calc(var(--car) / var(--ch));width:calc(var(--car) / var(--ch) * var(--ar));
+    left:calc(var(--vl) + var(--vis) / 2 - var(--cx) * var(--car) / var(--ch) * var(--ar));
+    top:calc(76.5cqh - var(--cb) * var(--car) / var(--ch));}
+  /* подпись 01 у колонки текста, но если полоса уже — сдвигается влево, чтобы не налезать на 02 (широкие экраны) */
+  .strip:first-child .s-lbl{left:min(var(--edge),calc(100cqw - var(--cut) - 290px))}
+}
