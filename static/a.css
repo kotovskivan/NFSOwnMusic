@@ -433,3 +433,135 @@ img{display:block;max-width:100%}
 @media (max-width:760px){.ghl{gap:4px}.ghl a{width:32px;height:32px;padding:0}.ghl a span{display:none}}
 @media (max-width:1100px){.bar .ghl{margin-left:auto}.bar .ghl+.lang{margin-left:0}}
 @media (max-width:520px){.lang .lc>span{display:none}}
+/* 03.12 (Ваня: «и на белом сливается») — мягкое затемнение позади текста первого экрана (овал без краев, не плашка): текст читается на любой полосе */
+@media (min-width:761px){
+  .hero-in::before{content:"";position:absolute;z-index:-1;left:0;top:-72px;bottom:0;width:min(100%,calc(var(--edge) + 1250px));pointer-events:none;
+    background:radial-gradient(ellipse 72% 62% at calc(var(--edge) + 360px) 54%,rgba(4,4,6,.86) 0,rgba(4,4,6,.8) 42%,rgba(4,4,6,.5) 70%,rgba(4,4,6,0) 100%)}
+}
+/* 03.12 (Ваня: «уменьши картинку… машину отодвинь вправо», макет в фотошопе) — кадр целиком, меньше, прижат к краю блока (у HP — к левому, от текста);
+   размер и место считаются по рамке машины в кадре (--cl --ct --cr --cb из sobrat.py): машины одного размера, колеса на одной линии.
+   Края кадра растворяются в фон блока (mask), фон блока — до краев; слово-фон — под машиной. */
+.poster{container-type:inline-size;--carw:43cqw;--gap:3cqw;--line:calc(50% + 9.5cqw)}
+.poster .p-art{--W:calc(var(--carw) / (var(--cr) - var(--cl)));top:calc(var(--line) - var(--cb) * var(--W) * var(--ar));bottom:auto;
+  width:var(--W);height:calc(var(--W) * var(--ar));right:calc(var(--gap) - (1 - var(--cr)) * var(--W));left:auto;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 calc(var(--cl) * 100%)),linear-gradient(180deg,transparent 0,#000 calc(var(--ct) * 70%),#000 calc(var(--cb) * 100%),transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0,#000 calc(var(--cl) * 100%)),linear-gradient(180deg,transparent 0,#000 calc(var(--ct) * 70%),#000 calc(var(--cb) * 100%),transparent 100%);mask-composite:intersect}
+.poster.flip .p-art{right:auto;left:calc(var(--gap) - var(--cl) * var(--W));
+  -webkit-mask-image:linear-gradient(270deg,transparent 0,#000 calc((1 - var(--cr)) * 100%)),linear-gradient(180deg,transparent 0,#000 calc(var(--ct) * 70%),#000 calc(var(--cb) * 100%),transparent 100%);
+  mask-image:linear-gradient(270deg,transparent 0,#000 calc((1 - var(--cr)) * 100%)),linear-gradient(180deg,transparent 0,#000 calc(var(--ct) * 70%),#000 calc(var(--cb) * 100%),transparent 100%)}
+.poster .p-art img{object-position:50% 50%}
+@media (min-width:901px){
+  .poster .p-word,.poster.flip .p-word{z-index:0;left:auto;right:var(--gap);bottom:-.4em;font-size:min(10.4cqw,270px)}
+  .poster.flip .p-word{right:auto;left:var(--gap)}
+  .poster.p-hp .p-word{bottom:calc(clamp(40px,6.5vh,72px) - .3em)}   /* над нижней черной полосой HP */
+}
+@media (max-width:900px){
+  .poster{--carw:74cqw;--gap:4cqw}
+  .poster .p-art,.poster.flip .p-art{position:relative;top:auto;aspect-ratio:auto;flex:none;margin:0;
+    left:calc(100cqw - var(--gap) - var(--cr) * var(--W));right:auto}
+  .poster.flip .p-art{left:calc(var(--gap) - var(--cl) * var(--W))}
+}
+/* 03.12 (Ваня: «и давай лого сделаем») — в плашках первого экрана лого программ, как в блоках: одна высота --lh, по нижней линии */
+.s-logo{--lh:clamp(52px,4.4vw,78px);display:flex;align-items:flex-end;height:var(--lh);font:inherit;line-height:0;text-transform:none;font-style:normal}
+.s-logo > img{height:100%;width:auto;max-width:100%}
+.s-logo .lg-hp{width:calc(var(--lh) * 4.4);max-width:100%;padding-bottom:calc(var(--lh) * .3)}
+.s-logo .lg-hp .plate{right:14%;font-size:calc(var(--lh) * .17);padding:.32em .7em .32em 1.1em}
+.s-logo .lg-ht{font-size:calc(var(--lh) * .74)}
+.s-logo .lg-ht b{line-height:.84}
+@media (max-width:760px){.s-logo{--lh:46px}}
+.strip .s-logo img,.strip:hover .s-logo img,.strip:focus-visible .s-logo img{position:static;inset:auto;object-fit:contain;transform:none;opacity:1;transition:none}
+.strip .s-logo .lg-hp img{width:100%;height:auto}
+/* 03.12 (Ваня: «сделай кнопочки лучше») — кнопки трех блоков одной системы: одна высота, шрифт, отступы;
+   главная — «Завантажити» (цвет игры, первой), «Сайт» — обводка, «Steam Deck» / «Код» — тихие. У HP — тот же ровный наклон у всех. */
+.poster{--bh:50px}
+.poster .p-cta{gap:10px;align-items:stretch}
+.poster .p-cta .btn{min-height:var(--bh);padding:0 22px;font:700 15px/1.1 var(--body);font-style:normal;letter-spacing:.02em;border:1px solid transparent;border-radius:0;
+  box-shadow:none;transform:none;transition:background .18s,color .18s,border-color .18s,box-shadow .18s,transform .12s}
+.poster .p-cta .b2{order:-1;background:var(--c);color:#0a0a0c;border-color:var(--c)}
+.poster .p-cta .b2:hover{filter:brightness(1.08);box-shadow:0 6px 22px -6px var(--c)}
+.poster .p-cta .b1{background:transparent;color:var(--paper);border-color:rgba(243,243,239,.7)}
+.poster .p-cta .b1:hover{background:var(--paper);color:#0a0a0c;border-color:var(--paper)}
+.poster .p-cta .b3{background:rgba(243,243,239,.04);color:rgba(243,243,239,.9);border-color:rgba(243,243,239,.2)}
+.poster .p-cta .b3:hover{background:rgba(243,243,239,.1);color:var(--paper);border-color:rgba(243,243,239,.55)}
+.poster .p-cta .btn:active{transform:translateY(1px)}
+.poster .p-cta .btn:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.p-ht .p-cta .b2{color:#fff}
+/* HP: тот же набор, ровный наклон -16° у всех (рисует ::before), без цветной тени у второстепенных */
+.p-hp .p-cta .btn,.p-hp .p-cta .btn:hover{background:none;border-color:transparent;box-shadow:none;filter:none}
+.p-hp .p-cta .btn::before{border:1px solid transparent;box-shadow:none}
+.p-hp .p-cta .b2{color:#fff}.p-hp .p-cta .b2::before{background:var(--hp-r2);box-shadow:4px 4px 0 var(--hp-b)}
+.p-hp .p-cta .b2:hover::before{background:var(--hp-r)}
+.p-hp .p-cta .b1{color:var(--paper)}.p-hp .p-cta .b1::before{background:transparent;box-shadow:none;border-color:rgba(243,243,239,.7)}
+.p-hp .p-cta .b1:hover{color:#0a0a0c}.p-hp .p-cta .b1:hover::before{background:var(--paper);border-color:var(--paper)}
+.p-hp .p-cta .b3::before{background:rgba(243,243,239,.04);border-color:rgba(243,243,239,.2)}
+.p-hp .p-cta .b3:hover::before{background:rgba(243,243,239,.1);border-color:rgba(243,243,239,.55)}
+.p-hp .p-cta .btn{font-style:italic;padding:0 26px}
+/* ссылки площадок — одинаково во всех блоках */
+.poster .p-more{gap:4px 24px}
+.poster .p-more a{color:rgba(243,243,239,.78)}
+.poster .p-more a:hover{color:var(--c)}
+.poster .p-more a:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+@media (max-width:900px){.poster .p-cta{display:grid;grid-template-columns:1fr 1fr}.poster .p-cta .btn{padding:0 12px;white-space:normal;text-align:center}}
+/* 03.12 (Ваня: «под машину», «подними выше» — слово обрезалось низом блока) — слово-фон сразу под машиной (линия колес --line), целиком;
+   блок не ниже, чем нужно, чтобы слово (и у HP — нижняя черная полоса) поместилось */
+@media (min-width:901px){
+  .poster{min-height:max(clamp(700px,100vh,1040px),calc(2 * (10.5vw + min(9.6vw,250px) + 40px)))}
+  .poster.p-hp{min-height:max(clamp(700px,100vh,1040px),calc(2 * (10.5vw + min(9.6vw,250px) + 40px + clamp(40px,6.5vh,72px))))}
+  .poster .p-word,.poster.flip .p-word,.poster.p-hp .p-word{top:calc(var(--line) + 1cqw);bottom:auto;line-height:.86}
+}
+@media (max-width:900px){
+  /* телефон: слово сразу под кадром с машиной, потом текст и кнопки */
+  .poster .p-word{order:0;margin:2px 0 18px}
+}
+/* 03.12 (Ваня: «HOT PURSUIT» — слово целиком): длинное слово HP мельче, чтобы влезло под машинами и не наезжало на текст */
+@media (min-width:901px){.poster.p-hp .p-word{font-size:min(8.2cqw,215px)}}
+@media (max-width:900px){.poster.p-hp .p-word{font-size:min(14.5vw,120px)}}
+
+/* 03.12 (Ваня: «полоска» — шов на машине Heat в первом экране): затемнение за текстом обрывалось краем своей рамки (ширина edge + 1250px).
+   Теперь рамка на всю ширину, а овал конечного размера — растворяется до нуля сам, шва нет */
+@media (min-width:761px){
+  .hero-in::before{width:100%;
+    background:radial-gradient(ellipse min(900px,72vw) 62% at calc(var(--edge) + 360px) 54%,rgba(4,4,6,.86) 0,rgba(4,4,6,.8) 42%,rgba(4,4,6,.5) 70%,rgba(4,4,6,0) 100%)}
+}
+
+/* 03.12 (Ваня: «И УЖЕ КАРТОЧКИ») — ссылки блока одной сеткой карточек 2 колонки, как на сайтах программ: название + мелкая подпись;
+   «Завантажити» — цветом программы, остальные — рамкой, наведение — цвет программы. Одинаково у трех блоков */
+.p-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:10px;max-width:560px;margin:clamp(22px,3.4vh,34px) 0 0}
+.cd{display:flex;flex-direction:column;justify-content:center;gap:5px;min-height:62px;padding:11px 16px;border:1px solid rgba(243,243,239,.22);
+  background:rgba(10,10,12,.55);color:var(--paper);text-decoration:none;transition:border-color .2s,background .2s,transform .2s var(--ease),box-shadow .2s}
+.cd b{font:italic 700 14px/1.15 var(--body);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cd small{font:500 11.5px/1.2 var(--mono);letter-spacing:.03em;color:rgba(243,243,239,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cd:hover{border-color:var(--c);background:rgba(243,243,239,.06);transform:translateY(-2px)}
+.cd:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.cd.main{background:var(--c);border-color:var(--c);color:#0a0a0c}
+.cd.main b{font-size:16px}
+.cd.main small{color:rgba(10,10,12,.72)}
+.cd.main:hover{filter:brightness(1.08);box-shadow:0 8px 24px -8px var(--c)}
+.p-ht .cd.main,.p-hp .cd.main{color:#fff}.p-ht .cd.main small,.p-hp .cd.main small{color:rgba(255,255,255,.8)}
+.cd:last-child:nth-child(odd){grid-column:1 / -1}
+.cjk .cd b{font-style:normal;letter-spacing:.03em}
+@media (max-width:900px){
+  .p-cards{max-width:none;gap:8px}
+  .cd{min-height:56px;padding:9px 12px}
+  .cd b{font-size:13px;letter-spacing:.06em}.cd.main b{font-size:14px}
+  .cd small{font-size:10.5px}
+}
+
+/* 03.12 (Ваня: «добавь анимаций как для HOT PURSUIT, в айдентике каждой игры») — линия на стыке блоков, как мигалка HP:
+   Unbound — растр салатовых точек плывет + граффити-рывок; Heat — неоновая трубка розовая / бирюзовая, мерцает как вывеска.
+   Только transform / opacity / background-position; prefers-reduced-motion выключает (общее правило выше) */
+.ubline{position:absolute;z-index:2;left:0;right:0;top:0;height:10px;pointer-events:none;overflow:hidden}
+.ubline i{position:absolute;inset:0;background:radial-gradient(circle,var(--ub) 0 1.6px,transparent 2.1px) 0 50%/8px 8px;opacity:.6;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent);mask-image:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent);
+  animation:ubdots 5s linear infinite}
+.ubline b{position:absolute;top:3px;left:-24%;width:22%;height:4px;background:var(--ub);box-shadow:0 0 14px rgba(182,255,26,.55);
+  transform:translateX(0) skewX(-28deg);animation:ubrush 4.2s cubic-bezier(.75,0,.25,1) infinite}
+@keyframes ubdots{to{background-position:-160px 50%}}
+@keyframes ubrush{0%{transform:translateX(0) skewX(-28deg)}50%,100%{transform:translateX(600%) skewX(-28deg)}}
+.htline{position:absolute;z-index:2;left:0;right:0;top:0;height:3px;display:flex;pointer-events:none}
+.htline i{flex:1}
+.htline i:first-child{background:linear-gradient(90deg,transparent,var(--ht-p) 70%);box-shadow:0 0 16px 2px rgba(255,0,128,.55);animation:neon 4.4s linear infinite}
+.htline i:last-child{background:linear-gradient(270deg,transparent,#03eff7 70%);box-shadow:0 0 16px 2px rgba(3,239,247,.5);animation:neon 5.3s linear infinite -2.1s}
+@keyframes neon{0%,7%,11%,15%,100%{opacity:1}8%{opacity:.2}12%{opacity:.45}55%{opacity:.85}}
+@media (max-width:900px){.cd b,.cd small{white-space:normal;overflow:visible}}   /* телефон: «Steam · Remastered» — в две строки, не обрезать */

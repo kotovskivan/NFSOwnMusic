@@ -1,7 +1,7 @@
 # ВСЯ СЕРИЯ NFS НА PC. Одна строка — одна игра, на сайте идут в этом же порядке.
 # год | название | статус | программа
 #   статус: ready — готово (кнопки Сайт / Скачать / Код), soon — скоро, wait — «?», ждет очереди
-#   программа: ключ из sajt.txt (unbound, heat, hp) — только для ready и soon;
+#   программа: ключ из sajt.txt (unbound, heat, hp) — для ready обязательно, для soon по желанию (без ключа — плашка без ссылки);
 #   один ключ на две игры (hp: 2010 + Remastered, 21.11) — на сайте одна карточка, обе строки ведут на нее
 # Название пишется полностью: «Need for Speed» сайт сам ставит мелкой строкой сверху.
 # Не берем: Motor City Online и NFS Edge (онлайн, закрыты), мобильные и консольные (Nitro, No Limits).
@@ -10,7 +10,7 @@
 2022 | Need for Speed Unbound | ready | unbound
 2020 | Need for Speed: Hot Pursuit Remastered | ready | hp
 2019 | Need for Speed Heat | ready | heat
-2017 | Need for Speed Payback | wait
+2017 | Need for Speed Payback | soon
 2015 | Need for Speed | wait
 2013 | Need for Speed Rivals | wait
 2012 | Need for Speed: Most Wanted | wait
@@ -21,8 +21,8 @@
 2009 | Need for Speed: Shift | wait
 2008 | Need for Speed: Undercover | wait
 2007 | Need for Speed: ProStreet | wait
-2006 | Need for Speed: Carbon | wait
-2005 | Need for Speed: Most Wanted | wait
+2006 | Need for Speed: Carbon | soon
+2005 | Need for Speed: Most Wanted | soon
 2004 | Need for Speed: Underground 2 | wait
 2003 | Need for Speed: Underground | wait
 2002 | Need for Speed: Hot Pursuit 2 | wait
