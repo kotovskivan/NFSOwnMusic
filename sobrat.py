@@ -207,7 +207,7 @@ def main():
             word, sig = (word, sig) if word else (sig, "")
             num = f"{n + 1:02d}"
             art = a and (ROOT / "static" / "art" / f"{k}.jpg").exists()
-            sub = " · ".join(x for x in (sig, f"v{ver}" if ver else "", " / ".join(x["year"] for x in mine)) if x)
+            sub = " · ".join(x for x in (sig, f"v{ver}" if ver else "", " / ".join(x["year"] for x in reversed(mine))) if x)
             simg = ""
             if art:
                 src = (f'src="{rel}art/{k}-960.jpg" srcset="{rel}art/{k}-960.jpg 960w, {rel}art/{k}.jpg {a["w"]}w" '
