@@ -14,7 +14,8 @@
 <!-- ДИЗАЙН 02.12.2026 «Гоночный постер» (вариант A, выбрал Kitivski). Стиль — static/a.css, разметку постеров собирает sobrat.py. -->
 <link rel="stylesheet" href="{{!css}}">
 <link rel="stylesheet" href="{{!podval_css}}">
-<script>document.documentElement.classList.add("js")</script>
+<script>(function(d){d.classList.add("js");   // 04.12: пункты шапки показываются, когда шрифты загрузились — без прыжка ширин при подмене шрифта
+var ok=function(){d.classList.add("fok")};if(document.fonts&&document.fonts.ready){document.fonts.ready.then(ok)}else ok();setTimeout(ok,1500)})(document.documentElement)</script>
 </head>
 <body>
 <!-- дуотон для полос первого экрана: у каждой игры свои цвета (Unbound — черный → кислотный, HP — синие тени → красный свет, Heat — фиолет → циан, как в заставке игры) -->
@@ -85,11 +86,8 @@
     tick = 0;
     var y = window.scrollY, h = y > 40 ? 60 : bar.offsetHeight, hide = false;
     bar.classList.toggle("solid", y > 40);
-    if (y > 40 && !lang.open) for (var i = 0; i < keep.length && !hide; i++) {
-      var r = keep[i].getBoundingClientRect();
-      hide = r.top < h + 22 && r.bottom > 0;   // 22 — цифры номера выступают над своим блоком
-    }
-    bar.classList.toggle("away", hide);
+    // 04.12 (Ваня: «шапка странно ездит»): больше не уезжает вверх над карточками — карточки низкие, шапка дергалась туда-сюда
+    // при каждой прокрутке. Шапка стоит на месте, после первого экрана только получает фон.
   }
   function ask() { if (!tick) tick = requestAnimationFrame(onScroll); }
   window.addEventListener("scroll", ask, { passive: true }); window.addEventListener("resize", ask); onScroll();

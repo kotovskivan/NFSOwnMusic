@@ -42,8 +42,8 @@ ART = {
     # 03.12 car — рамка машины в кадре (доли x1, y1, x2, y2): по ней CSS ставит машины одного размера на одну линию (Ваня: «как в фш»)
     "unbound": {"cls": "ub", "w": 1920, "h": 1161, "big": "Unbound", "car": (0.128, 0.300, 0.846, 0.718),
                 "before": '<div class="ubline" aria-hidden="true"><i></i><b></b></div>\n',   # 03.12 Ваня: анимации «в айдентике каждой игры»
-                "logo": '<img src="@art/logo-unbound.webp" alt="Unbound Soundtrack" width="1200" height="477">'},
-    "hp": {"cls": "hp", "w": 1920, "h": 1080, "big": "Hot Pursuit", "car": (0.169, 0.264, 0.831, 0.750),   # 04.12: новый кадр (гараж, машина по центру)
+                "logo": '<span class="lg-ub"><img class="lg-ub-u" src="@art/logo-unbound-u.webp" alt="Unbound Soundtrack" width="1581" height="323"><img class="lg-ub-s" src="@art/logo-unbound-s.webp" alt="" width="1344" height="362"></span>'},   # 04.12 Ваня: лого двумя слоями, Soundtrack наезжает на UNBOUND (исходник istochniki/logo-unbound-sloi.html)
+    "hp": {"cls": "hp", "w": 2560, "h": 822, "big": "Hot Pursuit", "car": (0.1767, 0.150, 0.5653, 0.886),   # 04.12: kop-hab-v4-svet (платный Codex: гараж дорисован вправо, свет мигалок по комнате, задник темнее) — фон всего блока HP и полоса первого экрана
           
            "before": '<div class="lightbar" aria-hidden="true"><i></i><b></b><i></i></div>\n',
            "logo": '<span class="lg-hp" translate="no"><img src="@art/logo-hp.svg" alt="Hot Pursuit" width="1173" height="114"><span class="plate">Soundtrack</span></span>'},
@@ -213,8 +213,9 @@ def main():
             sub = " · ".join(x for x in (sig, f"v{ver}" if ver else "", " / ".join(x["year"] for x in reversed(mine))) if x)
             simg = ""
             if art:
-                src = (f'src="{rel}art/{k}-960.jpg" srcset="{rel}art/{k}-960.jpg 960w, {rel}art/{k}.jpg {a["w"]}w" '
-                       f'sizes="(max-width:760px) 100vw, 50vw" alt="" width="{a["w"]}" height="{a["h"]}"')
+                sk, sw_, sh_ = (a["strip"] if a.get("strip") else (k, a["w"], a["h"]))   # 04.12: у HP для полосы свой, более высокий кадр
+                src = (f'src="{rel}art/{sk}-960.jpg" srcset="{rel}art/{sk}-960.jpg 960w, {rel}art/{sk}.jpg {sw_}w" '
+                       f'sizes="(max-width:760px) 100vw, 50vw" alt="" width="{sw_}" height="{sh_}"')
                 simg = f'<img class="duo" {src}><img class="col" {src}>'
             strips.append(f'<a class="strip s-{cls}" href="#{k}" style="--i:{n}">{simg}<span class="s-lbl"><span class="s-pos">{num}</span>'
                           + (f'<span class="s-nm s-logo" translate="no">{a["logo"].replace("@", rel)}</span>'   # 03.12 Ваня: «и давай лого сделаем» — лого как в блоке
@@ -243,13 +244,14 @@ def main():
                 if cfg.get(f"{k}_{key}"):
                     more.append(link(cfg[f"{k}_{key}"], label))
             if cfg.get(f"{k}_guide"):     # 18.11: Steam-гайд на языке страницы (<k>_guide_<яз>), нет своего — общий (EN)
-                more.append(link(cfg.get(f"{k}_guide_{L}", cfg[f"{k}_guide"]), "Steam"))
+                more.insert(0, link(cfg.get(f"{k}_guide_{L}", cfg[f"{k}_guide"]), "Steam"))   # 04.12 макеты Вани: Steam первым
             for part in cfg.get(f"{k}_guides", "").split(";"):   # 02.12: гайд на каждую игру постера (HP) — «Игра | ссылка ; …»
                 gn, _, u = part.partition("|")
                 if u.strip():
                     more.append(link(u.strip(), f"Steam · {esc(gn.strip())}"))
 
-            game_lines = "".join(f'<span><b>{x["year"]}</b> · {esc(x["name"])}</span>' for x in mine)
+            # 04.12 (Ваня: «2 раза написано нфс, можно 1 раз 2010 / 2020») — несколько игр одной программы — одна строка: годы через « / » + имя первой
+            game_lines = f'<span><b>{" / ".join(x["year"] for x in mine)}</b> · {esc(mine[0]["name"])}</span>' if mine else ""
             pimg = ""
             if art:
                 cv = a.get("car"); cst = (f' style="--cl:{cv[0]};--ct:{cv[1]};--cr:{cv[2]};--cb:{cv[3]};--ar:{a["h"] / a["w"]:.4f}"' if cv else "")
@@ -259,7 +261,7 @@ def main():
             posters.append(
                 f'<section class="poster p-{cls}{" flip" if n % 2 else ""}" id="{k}" aria-labelledby="{k}-h">\n'
                 + a.get("before", "") + pimg + a.get("after", "")
-                + f'<p class="p-word" aria-hidden="true" translate="no">{esc(a.get("big", word))}</p>\n'
+                # 04.12 (Ваня: «убирай их вообще») — большие слова-фон UNBOUND / HOT PURSUIT / HEAT из карточек убраны
                 + f'<div class="p-in"><div class="p-box rv">\n<p class="p-top"><span class="p-num">{num}</span><span class="p-game">{game_lines}</span></p>\n'
                 + f'<h2 class="p-logo" id="{k}-h">{logo}</h2>\n'
                 + f'<p class="p-meta"><span class="st">{T["st_" + st]}</span>' + (f'<span class="vr">v{esc(ver)}</span>' if ver else "") + "</p>\n"

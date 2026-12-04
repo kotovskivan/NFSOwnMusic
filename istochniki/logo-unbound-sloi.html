@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<!-- Лого Unbound Soundtrack для хаба -> static/art/logo-unbound.webp (снимок .wrap с прозрачным фоном).
+     Стиль тот же, что в ../../../../nfs-unbound/video-1.0.4/logo/logo.html; 02.12: «Soundtrack» опущен ниже (top 42 -> 61),
+     чтобы UNBOUND читался целиком — задевает только его нижний край. -->
+<style>
+@font-face { font-family: "Sedgwick UB"; src: url("../static/fonts/SedgwickAveDisplay-Regular.ttf") format("truetype"); font-display: block; }
+:root { --acid: #b6ff1a; --paper: #f4f4f0; --font: "Bahnschrift", "DIN Alternate", "Arial Narrow", sans-serif; --k: 6; }
+html, body { margin: 0; background: transparent; }
+.wrap { padding: 120px 160px 160px 120px; display: inline-block; }
+.brand { position: relative; height: calc(118px * var(--k)); width: calc(256px * var(--k)); font-family: var(--font); }
+.brand b { display: block; font-size: calc(70px * var(--k)); line-height: .9; font-weight: 700; font-stretch: 75%; font-variation-settings: "wdth" 75, "wght" 700; color: var(--paper);
+  transform: skewX(-8deg); transform-origin: left bottom; text-shadow: calc(3px * var(--k)) calc(3px * var(--k)) 0 rgba(0,0,0,.6); }
+.brand i { position: absolute; left: calc(18px * var(--k)); top: calc(42px * var(--k)); font: normal 400 calc(48px * var(--k))/1 "Sedgwick UB", var(--font); white-space: nowrap; color: var(--acid);
+  -webkit-text-stroke: .09em #000; paint-order: stroke fill; text-shadow: .05em .05em 0 #000, .1em .1em 0 var(--paper); transform: rotate(-5deg); transform-origin: left center; }
+</style></head>
+<body><div class="wrap"><div class="brand"><b>UNBOUND</b><i>Soundtrack</i></div></div></body></html>
