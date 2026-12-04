@@ -416,7 +416,8 @@ img{display:block;max-width:100%}
   .strip:last-child{--vr:0px}
   .strip:nth-child(2){--b:calc((100% + var(--cut) * 1.5 - var(--gap) * 2) / 3 + var(--cut) / 2)}
   .s-ub{--ar:1.6537;--cx:.485;--cb:.71;--ch:.415}
-  .s-hp{--ar:1.7778;--cx:.50;--cb:.745;--ch:.477}   /* 04.12 новый кадр HP: гараж, машина по центру */
+  .s-hp{--ar:3.114;--cx:.371;--cb:.886;--ch:.736}   /* 04.12 kop-hab-v3-shire */
+  .s-hp img{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
   .s-ht{--ar:1.7778;--cx:.478;--cb:.79;--ch:.43}
   .strip img{inset:auto;max-width:none;object-fit:fill;
     height:calc(var(--car) / var(--ch));width:calc(var(--car) / var(--ch) * var(--ar));
@@ -605,3 +606,157 @@ img{display:block;max-width:100%}
   -webkit-text-stroke:.6px rgba(255,60,90,.35)}
 @media (min-width:901px){.poster.p-hp .p-word{left:calc(var(--gap) + .12em)}}
 @media (max-width:900px){.poster.p-hp .p-word{background-image:repeating-linear-gradient(-74deg,rgba(255,34,66,.78) 0 3px,transparent 3px 6px)}}
+
+/* 04.12 (Ваня: «нахуя тут эти пробелы», «нахуй там падинги», «и картинку машины подогнать») — у блоков программ нет пустоты сверху и снизу:
+   текст сразу под верхней линией карточки, низ — сразу после ссылок + небольшой зазор. Высота блока = по содержимому (не 100vh).
+   Машина и слово-фон считаются от низа блока: слово стоит у нижнего края, машина над ним — целиком внутри блока */
+@media (min-width:901px){
+  .poster,.poster.p-hp{min-height:calc(27 * min(1vw,15.6px) + 90px);padding:28px 0 32px;align-items:flex-start;
+    --wf:min(10.4cqw,270px);--pb:26px;--line:calc(100% - var(--pb) - .86 * var(--wf) - 1cqw)}
+  .poster.p-hp{--wf:min(8.2cqw,215px);--pb:calc(clamp(40px,6.5vh,72px) + 14px);padding:calc(clamp(40px,6.5vh,72px) + 22px) 0 calc(clamp(40px,6.5vh,72px) + 26px);
+    min-height:calc(27 * min(1vw,15.6px) + 90px + 2 * clamp(40px,6.5vh,72px))}
+  .poster .p-word,.poster.flip .p-word,.poster.p-hp .p-word{top:auto;bottom:var(--pb)}
+}
+@media (max-width:900px){
+  .poster{padding:20px 0 24px}
+  .lightbar{top:0}
+}
+/* 04.12 полицейский Lancer: кадр широкий и машина в нем крупная — в блоке HP машину делаю меньше, чтобы крыша с мигалкой не упиралась в верх */
+/* машина анфас выше, чем боковые у Unbound / Heat: ширину подбираю так, чтобы высота машины была как у них */
+@media (min-width:901px){.poster.p-hp{--carw:24cqw}}
+@media (max-width:900px){.poster.p-hp{--carw:62cqw}.poster.p-hp .p-art{left:calc(50cqw - (var(--cl) + var(--cr)) / 2 * var(--W))}}   /* телефон: коп-Lancer по центру, крупнее */
+/* 04.12 (Ваня: «где картинка улучшена как я просил?») — в блоке HP только kop-hab-v2 (ретушь Codex + цветокор Вани).
+   Блок HP по высоте как Unbound: черные кино-полосы сверху и снизу убраны (над картинкой была пустая полоса), мигалка у верхнего края.
+   Фото от верхнего до нижнего края блока (высота блока задает размер), сдвинуто влево на 15 % (гараж слева обрезан, машина целиком),
+   растворяется только к тексту и вниз. Машина крупнее, чем у Unbound, — иначе v2 не заливает блок */
+@media (min-width:901px){
+  .poster.p-hp{padding:28px 0 32px;min-height:calc(27 * min(1vw,15.6px) + 90px);--pb:26px;--wf:min(8.2cqw,215px)}
+  .p-hp::before,.p-hp::after{display:none}
+  .p-hp .lightbar{top:0}
+  .poster.p-hp .p-art{top:0;bottom:0;left:0;right:auto;height:auto;width:auto;aspect-ratio:1920/872;max-width:60cqw;transform:none;
+    -webkit-mask-image:linear-gradient(270deg,transparent 0,#000 16%),linear-gradient(180deg,#000 0,#000 86%,transparent 100%);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(270deg,transparent 0,#000 16%),linear-gradient(180deg,#000 0,#000 86%,transparent 100%);mask-composite:intersect}
+  .poster.p-hp .p-art img{object-fit:cover;object-position:62% 50%}   /* узкий экран: гараж слева срезается, машина целиком и не заходит под текст */
+  .poster.p-hp .p-word{top:auto;bottom:var(--pb)}
+}
+
+/* 04.12 (образец Вани obrazec-vani-hp.png: «в чем проблема сделать так?») — фото гаража = фон всего блока HP:
+   машина крупно слева (мигалка у верхнего края, колеса над низом), справа за текстом тот же гараж, притемнен мягким градиентом слева направо.
+   Картинка выше блока на 20 % и поднята на 12 %, чтобы мигалка была у края; ширина — по пропорциям кадра от левого края */
+@media (min-width:901px){
+  .poster.p-hp .p-art{top:-12%;bottom:auto;left:0;right:auto;height:120%;width:auto;max-width:none;aspect-ratio:var(--hpar,1920/872);transform:none;
+    -webkit-mask-image:var(--hpmask,none);mask-image:var(--hpmask,none)}
+  .poster.p-hp .p-art img{object-fit:cover;object-position:0 50%}
+  .poster.p-hp::before{display:block;content:"";position:absolute;inset:0;top:0;height:auto;z-index:0;border:0;pointer-events:none;
+    background:linear-gradient(90deg,rgba(7,8,11,0) 0,rgba(7,8,11,0) 40%,rgba(7,8,11,.55) 56%,rgba(7,8,11,.72) 72%,rgba(7,8,11,.8) 100%),
+               linear-gradient(180deg,rgba(7,8,11,0) 70%,rgba(7,8,11,.35) 100%)}
+  .poster.p-hp .p-in{z-index:1}
+  .poster.p-hp{--hpar:3600/1156}   /* kop-hab-v3-shire: гараж дорисован вправо, кадр шире блока — краев нет */
+}
+/* размер кадра — от ширины блока (как в образце: машина в левой половине, правый край машины ~52 % блока), мигалка у верхнего края */
+@media (min-width:901px){
+  .poster.p-hp .p-art{--H:max(40cqw,108%);height:var(--H);top:calc(var(--H) * -.12);left:-18.4cqw}
+}
+@media (min-width:901px) and (max-width:1200px){   /* узкий ПК: блок выше, кадр по ширине, низ кадра растворяется в фон (машина не заезжает под текст) */
+  .poster.p-hp .p-art{--H:30cqw;left:-17cqw;-webkit-mask-image:linear-gradient(270deg,transparent 0,#000 14%),linear-gradient(180deg,#000 78%,transparent 100%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(270deg,transparent 0,#000 14%),linear-gradient(180deg,#000 78%,transparent 100%);mask-composite:intersect}
+}
+/* 04.12 (сверка с образцом Вани: «машина слишком крупная, кадр приближен») — на ПК от 1201 px кадр почти целиком:
+   заливает блок (cover) без лишнего увеличения, по центру; видна вывеска SCPD L-2, над мигалкой есть воздух */
+@media (min-width:1201px){
+  .poster.p-hp .p-art{top:0;right:0;bottom:0;left:0;width:auto;height:auto;aspect-ratio:auto;transform:none}
+  .poster.p-hp .p-art img{width:100%;height:100%;object-fit:cover;object-position:100% 50%}   /* лишнее по ширине срезается справа (гараж), машина остается левее текста */
+}
+
+/* 04.12 (Ваня: «СДЕЛАЙ КАРТОЧКУ МЕНЬШЕ … КАК У АНБАУНДА») — блоки программ шириной как колонка сайта Unbound Soundtrack (1136 px), по центру;
+   размеры внутри считаются от ширины блока (cqw), поэтому все уменьшается пропорционально. HP — кадр по ширине (как на узком ПК), гараж за текстом */
+@media (min-width:901px){
+  .poster{width:min(calc(100% - 2 * var(--gut)),1136px)}
+}
+@media (min-width:1201px){
+  .poster.p-hp .p-art{top:calc(var(--H) * -.12);right:auto;bottom:auto;left:-18.4cqw;--H:36cqw;height:var(--H);width:auto;aspect-ratio:3600/1156;
+    -webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 80%,transparent 100%)}
+  .poster.p-hp .p-art img{object-position:0 50%}
+}
+@media (min-width:901px){
+  .poster,.poster.p-hp{min-height:490px}   /* все три карточки одной высоты (по самому высокому содержимому — Unbound) */
+}
+
+/* 04.12 HP — фото cover на всю карточку, машина целиком левее текста, HOT PURSUIT на полу поверх фото.
+   Внутренности карточек — как в опубликованной версии (Ваня: «лого сломано»); размер карточки — только section.poster (--card-w / zoom) */
+@media (min-width:901px){
+  .poster.p-hp .p-art{top:0;right:0;bottom:0;left:0;width:auto;height:auto;aspect-ratio:auto;transform:none;-webkit-mask-image:none;mask-image:none}
+  .poster.p-hp .p-art img{width:100%;height:100%;object-fit:cover;object-position:69% 50%}   /* бампер машины у левого края, не срезан */
+  .poster.p-hp .p-box{max-width:440px}
+  .poster.p-hp .lg-hp{width:min(420px,100%)}
+}
+/* 04.12 размер карточек программ (S/M/L) — масштаб всей карточки; по умолчанию L (1136). Переключатель — только в локальном показе */
+@media (min-width:901px){section.poster{--card-w:960px;zoom:var(--kz,.8451)}}   /* --card-w ширина карточки (S 820 / M 960 / L 1136), --kz = --card-w / 1136 — все внутри пропорционально */
+/* (убрано 04.12: строка HP теперь одна, в одну линию) */   /* HP: длинная строка «2020 · … Remastered» переносится, не упирается в край карточки */
+
+/* ===== 04.12 карточки 1в1 по макетам Вани (inputs/hab-maket-2026-12-04) =====
+   .p-art — отдельная обертка под фото (absolute, своя зона карточки, overflow:hidden), внутри <img> своего размера и места:
+   машина стоит там и такого размера, как на макете; растворение края — mask-image на обертке.
+   Размеры — в cqw (доли ширины карточки), высота карточки — aspect-ratio макета, поэтому все держится и в S/M/L. */
+@media (min-width:901px){
+  .poster,.poster.p-hp{min-height:0;aspect-ratio:1136/490;padding:28px 0 26px;align-items:flex-start}
+  .poster.p-hp,.poster.p-ht{aspect-ratio:1136/420}
+  .poster .p-art,.poster.flip .p-art{position:absolute;z-index:0;overflow:hidden;transform:none;max-width:none;aspect-ratio:auto;width:auto;height:auto}
+  .poster .p-art img,.poster.p-hp .p-art img{position:absolute;max-width:none;height:auto;object-fit:fill;transform:none}
+  .poster .p-in{z-index:1}
+
+  /* Unbound: фото справа, машина 41–100 % ширины, 30–79 % высоты; левый край растворяется к тексту, низ — в пол */
+  .poster.p-ub .p-art{top:0;bottom:0;left:28cqw;right:0;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 11%,#000 25%),linear-gradient(180deg,#000 82%,transparent 100%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent 0,transparent 11%,#000 25%),linear-gradient(180deg,#000 82%,transparent 100%);mask-composite:intersect}
+  .poster.p-ub .p-art img{width:82.1cqw;left:2.6cqw;top:-1.9cqw}
+
+  /* Hot Pursuit: фото на всю карточку; левые 53 % — ярко, машина от края до 52 % ширины, мигалка у верха;
+     правее — тот же гараж приглушен под текстом */
+  .poster.p-hp .p-art{top:0;bottom:0;left:0;right:0;
+    -webkit-mask-image:linear-gradient(90deg,#000 0,#000 52%,rgba(0,0,0,.22) 54.5%,rgba(0,0,0,.22) 100%);
+    mask-image:linear-gradient(90deg,#000 0,#000 52%,rgba(0,0,0,.22) 54.5%,rgba(0,0,0,.22) 100%)}
+  .poster.p-hp .p-art img{width:133.9cqw;left:-23.5cqw;top:-4.2cqw}
+  .poster.p-hp .p-in{padding-left:56cqw;padding-right:3cqw}
+  .poster.p-hp .p-box{max-width:none;margin-left:0}
+
+  /* Heat: фото справа (27–100 %), машина 33–94 % ширины, 21–89 % высоты; левый край и низ растворяются */
+  .poster.p-ht .p-art{top:0;bottom:0;left:27.4cqw;right:0;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 15%),linear-gradient(180deg,#000 86%,transparent 100%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent 0,#000 15%),linear-gradient(180deg,#000 86%,transparent 100%);mask-composite:intersect}
+  .poster.p-ht .p-art img{width:94.4cqw;left:-9.4cqw;top:-10.8cqw}
+}
+@media (min-width:901px){   /* ссылки строками как на макетах: Unbound 3 + 3, Heat 2 + 4 */
+  .poster.p-ub .p-more::before,.poster.p-ht .p-more::before{content:"";flex-basis:100%;height:0;order:1}
+  .poster.p-ub .p-more li:nth-child(n+4),.poster.p-ht .p-more li:nth-child(n+3){order:2}
+}
+/* 04.12 правки Вани по показу: Unbound — машина левее к лого (с зазором), зад целиком в карточке;
+   HP — Lancer чуть правее от угла; блок текста HP по центру правой половины (по вертикали и горизонтали) */
+@media (min-width:901px){
+  .poster.p-ub .p-art{left:24.5cqw}
+  .poster.p-hp .p-art img{left:-22cqw}
+  .poster.p-hp .p-art{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 53.5%,rgba(0,0,0,.22) 56%,rgba(0,0,0,.22) 100%);
+    mask-image:linear-gradient(90deg,#000 0,#000 53.5%,rgba(0,0,0,.22) 56%,rgba(0,0,0,.22) 100%)}
+  .poster.p-hp{align-items:center;padding:0}
+  .poster.p-hp .p-in{padding:0 0 0 50cqw}
+  .poster.p-hp .p-box{width:44cqw;max-width:none;margin:0 auto}
+}
+/* 04.12 (Ваня: «что с наложением текста тут?») — лого Unbound двумя слоями: UNBOUND и Soundtrack отдельными img в одном span,
+   Soundtrack поднят и наезжает на нижнюю треть UNBOUND. Слои рендерятся из istochniki/logo-unbound-sloi.html и обрезаны по буквам:
+   общий блок 1581x543, UNBOUND 0,0 1581x323, Soundtrack 56,181 1344x362. Ширина = прежняя ширина картинки x 0,989 (UNBOUND того же размера) */
+.lg-ub{position:relative;display:inline-block;vertical-align:top;line-height:0;aspect-ratio:1581/543;width:min(593px,100%,69.2vh)}
+.lg-ub img{position:absolute;max-width:none;height:auto}
+.p-ub .p-logo .lg-ub img.lg-ub-u,.lg-ub img.lg-ub-u{left:0;top:0;width:100%}
+.p-ub .p-logo .lg-ub img.lg-ub-s,.lg-ub img.lg-ub-s{left:3.542%;top:33.33%;width:85.01%}
+@media (min-width:901px){.p-ub .p-logo .lg-ub{width:min(clamp(415px,25.7cqw,752px),100%)}}
+.s-logo .lg-ub{height:100%;width:auto}
+.strip .s-logo .lg-ub img,.strip:hover .s-logo .lg-ub img,.strip:focus-visible .s-logo .lg-ub img{position:absolute;height:auto;max-width:none}   /* полоса первого экрана: слои лого тоже наложением */
+
+/* 04.12 (Ваня: «шапка странно ездит») — шапка одной высоты всегда (72 px), без «уезжания» и без сжатия до 60 px при прокрутке;
+   после первого экрана только появляется фон. HP: «///» перед номером убран (Ваня: «зачем, если у других нет») */
+.bar.solid{height:72px}
+@media (max-width:760px){.bar.solid{height:60px}}   /* телефон: та же высота, что без фона */
+.bar.away{transform:none}
+.p-hp .p-top::before{content:none;display:none}
+.js:not(.fok) .bar > *{visibility:hidden}   /* до загрузки шрифтов пункты шапки невидимы (место держат), потом появляются сразу на своих местах */
