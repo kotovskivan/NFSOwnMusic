@@ -3,7 +3,7 @@
 Your own songs in **Need for Speed** (PC) — free, open-source tools that add your music as new tracks next to the game's soundtrack.
 Fan-made by **Kitivski + Claude** (Claude — AI by Anthropic). Not affiliated with Electronic Arts.
 
-**Website:** https://kotovskivan.github.io/NFSOwnMusic/ (14 languages)
+**Website:** [UA](https://kotovskivan.github.io/NFSOwnMusic/) · [EN](https://kotovskivan.github.io/NFSOwnMusic/en/) · [DE](https://kotovskivan.github.io/NFSOwnMusic/de/) · [ES](https://kotovskivan.github.io/NFSOwnMusic/es/) · [FR](https://kotovskivan.github.io/NFSOwnMusic/fr/) · [IT](https://kotovskivan.github.io/NFSOwnMusic/it/) · [PL](https://kotovskivan.github.io/NFSOwnMusic/pl/) · [PT](https://kotovskivan.github.io/NFSOwnMusic/pt/) · [TR](https://kotovskivan.github.io/NFSOwnMusic/tr/) · [RU](https://kotovskivan.github.io/NFSOwnMusic/ru/) · [ZH](https://kotovskivan.github.io/NFSOwnMusic/zh/) · [JA](https://kotovskivan.github.io/NFSOwnMusic/ja/) · [KO](https://kotovskivan.github.io/NFSOwnMusic/ko/) · [FI](https://kotovskivan.github.io/NFSOwnMusic/fi/)
 
 | Game | Tool | Status |
 |---|---|---|
