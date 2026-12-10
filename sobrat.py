@@ -242,7 +242,7 @@ def main():
                 more.append(link(cfg[f"{k}_code"], T["b_code"], None, True))
             for key, label in (("nfsmods", "NFSMods"), ("nexus", "Nexus Mods"), ("nfsaddons", "NFSAddons")):   # подписи — имена сайтов
                 if cfg.get(f"{k}_{key}"):
-                    if key == "nexus":
+                    if key == "nexus" and cfg[f"{k}_{key}"] == "BUSTED":
                         more.append('<div class="btn busted" role="img" aria-label="BUSTED: Nexus Mods link seized"><i class="busted-staple left" aria-hidden="true"></i><span class="busted-top" translate="no">BUSTED</span><span class="busted-mid" translate="no">NEXUS MODS</span><span class="busted-bottom" translate="no">LINK SEIZED</span><i class="busted-staple right" aria-hidden="true"></i></div>')
                     else:
                         more.append(link(cfg[f"{k}_{key}"], label))

@@ -45,7 +45,7 @@ heat_site = https://kotovskivan.github.io/HeatSoundtrack/
 heat_download = https://github.com/kotovskivan/HeatSoundtrack/releases/latest/download/HeatSoundtrack.zip
 heat_steamos = https://github.com/kotovskivan/HeatSoundtrack/releases/download/v1.0.1/HeatSoundtrack-1.0.1-SteamOS.zip
 heat_code = https://github.com/kotovskivan/HeatSoundtrack
-heat_nexus = BUSTED
+heat_nexus = https://www.nexusmods.com/needforspeedheat/mods/821
 heat_nfsmods = https://nfsmods.xyz/mod/8202
 heat_nfsaddons = https://www.nfsaddons.com/downloads/heat/tools/11683/heat-soundtrack-add-your-own-music.html
 # 02.12: Steam-гайды Heat 1.0.1 (7 языков, ID из relizy/1.0.1/steam/zalit-steam-1.0.1.mjs, заголовки сверены); нет своего — EN
@@ -67,7 +67,7 @@ hp_steamos = https://github.com/kotovskivan/HotPursuitSoundtrack/releases/downlo
 hp_code = https://github.com/kotovskivan/HotPursuitSoundtrack
 # 02.12: NFSMods HP снят с хаба — мод не прошел модерацию, гостю 404. ВЕРНУТЬ, когда откроется гостем:
 #   hp_nfsmods = https://nfsmods.xyz/mod/8254
-hp_nexus = BUSTED
+hp_nexus = https://www.nexusmods.com/needforspeed3hotpursuitremastered/mods/51
 hp_nfsaddons = https://www.nfsaddons.com/downloads/nfshp2010/tools/11730/hot-pursuit-soundtrack-add-your-own-music-2010-remastered.html
 # 02.12: два Steam-гайда (две игры) — кнопки «Steam · Remastered» и «Steam · 2010» (<ключ>_guides в sobrat.py)
 hp_guides = Remastered | https://steamcommunity.com/sharedfiles/filedetails/?id=3849740870 ; 2010 | https://steamcommunity.com/sharedfiles/filedetails/?id=3849741325
