@@ -25,7 +25,7 @@ unbound_download = https://github.com/kotovskivan/UnboundSoundtrack/releases/lat
 unbound_steamos = https://github.com/kotovskivan/UnboundSoundtrack/releases/download/v1.0.6/UnboundSoundtrack-1.0.6-SteamOS.zip
 unbound_code = https://github.com/kotovskivan/UnboundSoundtrack
 unbound_nfsmods = https://nfsmods.xyz/mod/8161
-unbound_nexus = BUSTED
+unbound_nexus = https://www.nexusmods.com/needforspeedunbound/mods/682
 unbound_nfsaddons = https://www.nfsaddons.com/downloads/unbound/tools/11657/unbound-soundtrack-add-your-own-music.html
 # 18.11 (Ваня: «ссылки на гайды… только под нужные языки»): кнопка Steam — гайд на языке страницы; нет своего (it ja ko fi) — EN
 unbound_guide = https://steamcommunity.com/sharedfiles/filedetails/?id=3837419990
