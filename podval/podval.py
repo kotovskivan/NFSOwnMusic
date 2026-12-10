@@ -48,6 +48,15 @@ def _a(url, label, name=False, ext=True):
     return f'<li><a href="{_e(url)}"{tail}{no}>{_e(label)}</a></li>'
 
 
+def _sealed_nexus():
+    return ('<li><div class="nomf-seized" role="img" aria-label="BUSTED: Nexus Mods link seized">'
+            '<i class="nomf-seized-staple left" aria-hidden="true"></i>'
+            '<span class="busted-top" translate="no">BUSTED</span>'
+            '<span class="busted-mid" translate="no">NEXUS MODS</span>'
+            '<span class="busted-bottom" translate="no">LINK SEIZED</span>'
+            '<i class="nomf-seized-staple right" aria-hidden="true"></i></div></li>')
+
+
 def _col(title, items, cls="", name=False, st=False):
     items = "".join(items)
     if not items:
@@ -76,7 +85,8 @@ def podval(L, cfg, *, series_href, series_label, note, ai_note):
             _a(cfg.get(f"{k}_steamos", ""), "Steam Deck", True),
             _a(cfg.get(f"{k}_drive", ""), "Google Drive", True),
             _a(cfg.get(f"{k}_code", ""), "GitHub", True),
-            _a(cfg.get(f"{k}_nexus", ""), "Nexus Mods", True),
+            (_sealed_nexus() if cfg.get(f"{k}_nexus", "").strip().upper() == "BUSTED"
+             else _a(cfg.get(f"{k}_nexus", ""), "Nexus Mods", True)),
             _a(cfg.get(f"{k}_nfsmods", ""), "NFSMods", True),
             _a(cfg.get(f"{k}_nfsaddons", ""), "NFSAddons", True),
         ]
