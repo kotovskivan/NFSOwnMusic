@@ -7,8 +7,9 @@ Fan-made by **Kitivski + Claude** (Claude — AI by Anthropic). Not affiliated w
 
 | Game | Tool | Status |
 |---|---|---|
-| Need for Speed Unbound (2022) | [Unbound Soundtrack](https://github.com/kotovskivan/UnboundSoundtrack) · [website](https://kotovskivan.github.io/UnboundSoundtrack/) · [NFSMods](https://nfsmods.xyz/mod/8161) · [Nexus Mods](https://www.nexusmods.com/needforspeedunbound/mods/682) | available |
-| Need for Speed Heat (2019) | [Heat Soundtrack](https://github.com/kotovskivan/HeatSoundtrack) · [website](https://kotovskivan.github.io/HeatSoundtrack/) | coming soon |
+| Need for Speed Unbound (2022) | [Unbound Soundtrack](https://github.com/kotovskivan/UnboundSoundtrack) · [website](https://kotovskivan.github.io/UnboundSoundtrack/) · [NFSMods](https://nfsmods.xyz/mod/8161) · [Nexus Mods](https://www.nexusmods.com/needforspeedunbound/mods/682) · [NFSAddons](https://www.nfsaddons.com/downloads/unbound/tools/11657/unbound-soundtrack-add-your-own-music.html) | available |
+| Need for Speed Heat (2019) | [Heat Soundtrack](https://github.com/kotovskivan/HeatSoundtrack) · [website](https://kotovskivan.github.io/HeatSoundtrack/) · [NFSMods](https://nfsmods.xyz/mod/8202) · [Nexus Mods](https://www.nexusmods.com/needforspeedheat/mods/821) · [NFSAddons](https://www.nfsaddons.com/downloads/heat/tools/11683/heat-soundtrack-add-your-own-music.html) | available |
+| Need for Speed Hot Pursuit (2010) and Remastered | [Hot Pursuit Soundtrack](https://github.com/kotovskivan/HotPursuitSoundtrack) · [website](https://kotovskivan.github.io/HotPursuitSoundtrack/) · [NFSMods](https://nfsmods.xyz/mod/8254) · [Nexus Mods](https://www.nexusmods.com/needforspeed3hotpursuitremastered/mods/51) · [NFSAddons](https://www.nfsaddons.com/downloads/nfshp2010/tools/11730/hot-pursuit-soundtrack-add-your-own-music-2010-remastered.html) | available |
 | the rest of the series | — | waiting |
 
 ## This repository
