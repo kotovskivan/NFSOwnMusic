@@ -417,7 +417,7 @@ img{display:block;max-width:100%}
   .strip:nth-child(2){--b:calc((100% + var(--cut) * 1.5 - var(--gap) * 2) / 3 + var(--cut) / 2)}
   .s-ub{--ar:1.6537;--cx:.485;--cb:.71;--ch:.415}
   .s-hp{--ar:3.114;--cx:.371;--cb:.886;--ch:.736}   /* 04.12 kop-hab-v3-shire */
-  .s-hp img{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
+  .s-hp>img{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
   .s-ht{--ar:1.7778;--cx:.478;--cb:.79;--ch:.43}
   .strip img{inset:auto;max-width:none;object-fit:fill;
     height:calc(var(--car) / var(--ch));width:calc(var(--car) / var(--ch) * var(--ar));
