@@ -65,8 +65,8 @@ hp_version = 1.0
 hp_download = https://github.com/kotovskivan/HotPursuitSoundtrack/releases/latest/download/HotPursuitSoundtrack.zip
 hp_steamos = https://github.com/kotovskivan/HotPursuitSoundtrack/releases/download/v1.0/HotPursuitSoundtrack-1.0-SteamOS.zip
 hp_code = https://github.com/kotovskivan/HotPursuitSoundtrack
-# 02.12: NFSMods HP снят с хаба — мод не прошел модерацию, гостю 404. ВЕРНУТЬ, когда откроется гостем:
-#   hp_nfsmods = https://nfsmods.xyz/mod/8254
+# 11.12: NFSMods HP вернули — открывается гостем
+hp_nfsmods = https://nfsmods.xyz/mod/8254
 hp_nexus = https://www.nexusmods.com/needforspeed3hotpursuitremastered/mods/51
 hp_nfsaddons = https://www.nfsaddons.com/downloads/nfshp2010/tools/11730/hot-pursuit-soundtrack-add-your-own-music-2010-remastered.html
 # 02.12: два Steam-гайда (две игры) — кнопки «Steam · Remastered» и «Steam · 2010» (<ключ>_guides в sobrat.py)
