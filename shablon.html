@@ -10,7 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Sofia+Sans+Extra+Condensed:ital,wght@0,600..900;1,600..900&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
-<link rel="preload" as="image" href="{{!rel}}art/unbound-960.jpg">
+<link rel="preload" as="image" href="{{!rel}}art/unbound-960.webp" fetchpriority="high">
+<link rel="preload" as="image" href="{{!rel}}art/hp-960.webp" fetchpriority="high">
+<link rel="preload" as="image" href="{{!rel}}art/heat-960.webp" fetchpriority="high">
 <!-- ДИЗАЙН 02.12.2026 «Гоночный постер» (вариант A, выбрал Kitivski). Стиль — static/a.css, разметку постеров собирает sobrat.py. -->
 <link rel="stylesheet" href="{{!css}}">
 <link rel="stylesheet" href="{{!podval_css}}">
@@ -45,8 +47,8 @@ var ok=function(){d.classList.add("fok")};if(document.fonts&&document.fonts.read
   </nav>
   <div class="hero-in">
     <p class="kicker">{{kicker}}</p>
-    <h1 class="title" translate="no"><span class="t-nfs">NFS</span> <span class="t-big">Own Music</span></h1>
-    <p class="lead">{{lead}}</p>
+    <h1 class="hx"><span class="title" translate="no"><span class="t-nfs">NFS</span> <span class="t-big">Own Music</span></span>
+    <span class="lead">{{lead}}</span></h1>
     <p class="sub">{{sub}}</p>
   </div>
 </section>

@@ -214,7 +214,8 @@ def main():
             simg = ""
             if art:
                 sk, sw_, sh_ = (a["strip"] if a.get("strip") else (k, a["w"], a["h"]))   # 04.12: у HP для полосы свой, более высокий кадр
-                src = (f'src="{rel}art/{sk}-960.jpg" srcset="{rel}art/{sk}-960.jpg 960w, {rel}art/{sk}.jpg {sw_}w" '
+                x = "webp" if (ROOT / "static" / "art" / f"{sk}-960.webp").exists() else "jpg"   # 11.12: webp легче
+                src = (f'src="{rel}art/{sk}-960.{x}" srcset="{rel}art/{sk}-960.{x} 960w, {rel}art/{sk}.{x} {sw_}w" '
                        f'sizes="(max-width:760px) 100vw, 50vw" alt="" width="{sw_}" height="{sh_}"')
                 simg = f'<img class="duo" {src}><img class="col" {src}>'
             strips.append(f'<a class="strip s-{cls}" href="#{k}" style="--i:{n}">{simg}<span class="s-lbl"><span class="s-pos">{num}</span>'
@@ -255,7 +256,8 @@ def main():
             pimg = ""
             if art:
                 cv = a.get("car"); cst = (f' style="--cl:{cv[0]};--ct:{cv[1]};--cr:{cv[2]};--cb:{cv[3]};--ar:{a["h"] / a["w"]:.4f}"' if cv else "")
-                pimg = (f'<div class="p-art"{cst}><img src="{rel}art/{k}.jpg" srcset="{rel}art/{k}-960.jpg 960w, {rel}art/{k}.jpg {a["w"]}w" '
+                x = "webp" if (ROOT / "static" / "art" / f"{k}.webp").exists() else "jpg"
+                pimg = (f'<div class="p-art"{cst}><img src="{rel}art/{k}.{x}" srcset="{rel}art/{k}-960.{x} 960w, {rel}art/{k}.{x} {a["w"]}w" '
                         f'sizes="(max-width:900px) 100vw, 74vw" alt="{esc(mine[-1]["name"])}" width="{a["w"]}" height="{a["h"]}" loading="lazy"></div>')
             logo = a.get("logo", "").replace("@", rel) or f'<span class="lg-any" translate="no">{esc(word)} <i>{esc(sig)}</i></span>'
             posters.append(

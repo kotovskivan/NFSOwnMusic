@@ -1,6 +1,6 @@
 # Формат: ключ = текст. **жирный**, [текст](ключ-ссылки из sajt.txt или адрес). Ключи одинаковые во всех языках.
-seo_title = NFS Own Music — Need for Speed에 나만의 음악을 (PC 모드)
-seo_desc = 무료 오픈소스 도구: 내 노래를 Need for Speed에 새 트랙으로 추가해 게임 사운드트랙과 함께 들을 수 있습니다. NFS Unbound, Hot Pursuit, Heat용 공개.
+seo_title = Need for Speed 커스텀 음악 모드 — NFS Own Music
+seo_desc = 니드 포 스피드 언바운드·히트·핫 퍼슛에 내 노래를 넣는 무료 오픈소스 음악 모드. 새 트랙으로 추가하거나 게임 사운드트랙을 바꾸세요. PC 전용.
 og_locale = ko_KR
 lang_name = 한국어
 suggest = 이 페이지는 한국어로도 볼 수 있습니다

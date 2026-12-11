@@ -1,6 +1,6 @@
 # Формат: ключ = текст. **жирный**, [текст](ключ-ссылки из sajt.txt или адрес). Ключи одинаковые во всех языках.
-seo_title = NFS Own Music — Need for Speed に自分の音楽を（PC 用 MOD）
-seo_desc = 無料・オープンソースのツール：自分の曲を Need for Speed に新しいトラックとして追加し、ゲームのサウンドトラックと一緒に流せます。NFS Unbound・Hot Pursuit・Heat 版を公開中。
+seo_title = Need for Speed 音楽MOD — NFS Own Music
+seo_desc = ニード・フォー・スピードに自分の曲を追加する無料・オープンソースの音楽MOD。Unbound、Heat、Hot Pursuit対応。サントラの差し替えにも使えます。PC版。
 og_locale = ja_JP
 lang_name = 日本語
 suggest = このページは日本語でもご覧いただけます

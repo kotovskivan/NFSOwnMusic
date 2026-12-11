@@ -1,7 +1,7 @@
 # Формат: ключ = текст. **жирный**, [текст](ключ-ссылки из sajt.txt или адрес). Ключи одинаковые во всех языках.
 # Українська — головна мова (корінь сайту).
-seo_title = NFS Own Music — своя музика в Need for Speed (моди для PC)
-seo_desc = Безкоштовні програми з відкритим кодом: додай свої пісні в Need for Speed новими треками поруч із саундтреком гри. Готово для NFS Unbound, Hot Pursuit і Heat.
+seo_title = Свій саундтрек у Need for Speed: моди — NFS Own Music
+seo_desc = Безкоштовні моди на музику для Need for Speed Unbound, Heat і Hot Pursuit: додай свої пісні новими треками або заміни саундтрек гри. Відкритий код, PC.
 og_locale = uk_UA
 lang_name = Українська
 suggest = Ця сторінка є українською

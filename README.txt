@@ -40,3 +40,7 @@ SEO — СДЕЛАТЬ ТЕБЕ (один раз, как у Unbound)
      Потом: Файлы Sitemap -> sitemap.xml -> Отправить.
   2. Bing Webmaster Tools — «Импорт из Google Search Console».
   3. Ссылки на этот сайт: README репо Unbound и Heat, сайт Unbound, Steam-гайд, Nexus.
+
+11.12: арт полос и постеров — static\art\<ключ>.webp + <ключ>-960.webp (есть webp — берется он, нет — jpg). Меняешь jpg — пересобрать webp:
+  ffmpeg -i <ключ>.jpg -c:v libwebp -quality 84 <ключ>.webp
+  h1 = «NFS Own Music» + подзаголовок lead (в нем «Need for Speed»). title до 60 знаков, описание 140-160.

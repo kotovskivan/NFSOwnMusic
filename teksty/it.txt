@@ -1,6 +1,6 @@
 # Формат: ключ = текст. **жирный**, [текст](ключ-ссылки из sajt.txt или адрес). Ключи одинаковые во всех языках.
-seo_title = NFS Own Music — la tua musica in Need for Speed (mod per PC)
-seo_desc = Strumenti gratuiti e open source: aggiungi le tue canzoni a Need for Speed come nuove tracce accanto alla colonna sonora. Disponibile per NFS Unbound, Hot Pursuit e Heat.
+seo_title = Mod musica per Need for Speed — NFS Own Music
+seo_desc = Mod gratuite e open source per Need for Speed Unbound, Heat e Hot Pursuit: aggiungi le tue canzoni come nuovi brani o sostituisci la colonna sonora. PC.
 og_locale = it_IT
 lang_name = Italiano
 suggest = Questa pagina è disponibile anche in italiano

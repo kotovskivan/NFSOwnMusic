@@ -1,6 +1,6 @@
 # Формат: ключ = текст. **жирный**, [текст](ключ-ссылки из sajt.txt или адрес). Ключи одинаковые во всех языках.
-seo_title = NFS Own Music — Need for Speed'e kendi müziğin (PC modları)
-seo_desc = Ücretsiz, açık kaynak araçlar: kendi şarkılarını Need for Speed'e oyunun müziklerinin yanına yeni parça olarak ekle. NFS Unbound, Hot Pursuit ve Heat için çıktı.
+seo_title = Need for Speed müzik modları — NFS Own Music
+seo_desc = Need for Speed Unbound, Heat ve Hot Pursuit için ücretsiz, açık kaynak müzik modları: kendi şarkılarını yeni parça olarak ekle ya da müziği değiştir.
 og_locale = tr_TR
 lang_name = Türkçe
 suggest = Bu sayfa Türkçe olarak da var

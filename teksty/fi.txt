@@ -1,6 +1,6 @@
 # Suomi. Muoto: avain = teksti. **lihavointi**, [teksti](linkin avain sajt.txt:stä tai osoite). Avaimet samat kaikissa kielissä.
-seo_title = NFS Own Music — oma musiikki Need for Speediin (PC-modit)
-seo_desc = Ilmaiset avoimen lähdekoodin työkalut, joilla lisäät omat biisisi Need for Speediin uusina kappaleina pelin soundtrackin rinnalle. Nyt saatavilla NFS Unboundiin, Hot Pursuitiin ja Heatiin.
+seo_title = Need for Speed -musiikkimodit — NFS Own Music
+seo_desc = Ilmaiset avoimen lähdekoodin modit Need for Speed Unboundiin, Heatiin ja Hot Pursuitiin: lisää omat biisisi uusina kappaleina tai korvaa soundtrack.
 og_locale = fi_FI
 lang_name = Suomi
 suggest = Tämä sivu on myös suomeksi
